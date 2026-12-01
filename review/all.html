@@ -16,10 +16,8 @@ __GATE__
   * { box-sizing: border-box; }
   [hidden] { display:none !important; }
   body { margin:0; font:15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); }
-  header { background:var(--note); color:var(--note-ink); padding:18px 20px; }
-  header h1 { margin:0; font-size:20px; }
-  header p { margin:4px 0 0; font-size:14px; max-width:70ch; }
-  main { max-width:860px; margin:0 auto; padding:20px; display:grid; gap:16px; }
+  main { max-width:860px; margin:0 auto; padding:28px 20px 20px; display:grid; gap:16px; }
+  h1 { margin:0; font-size:22px; }
   .bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }
   .controls { display:flex; flex-wrap:wrap; gap:8px; }
   input, select, button { font:inherit; color:var(--ink); }
@@ -53,12 +51,8 @@ __GATE__
 </style>
 </head>
 <body>
-<header>
-  <h1>All feedback</h1>
-  <p>Every comment on the KARMART staging copy, newest activity first. Open a page to see its pins in place.
-     Addressed comments leave the page they were made on but stay here, with the date the fix went live on the store.</p>
-</header>
 <main>
+  <h1>All feedback</h1>
   <div class="bar">
     <p class="count" id="count" role="status">Loading…</p>
     <div class="controls">
@@ -188,7 +182,7 @@ window.KARMART_REVIEW_ALL = __CONFIG__;
   const form = $("admin-form"), keyInput = $("admin-key"), adminStatus = $("admin-status"), toggle = $("admin-toggle");
   function showAdmin() {
     toggle.textContent = adminKey ? "Leave admin mode" : "Admin";
-    adminStatus.textContent = adminKey ? "Admin mode: you can mark comments addressed or reopen them." : adminStatus.textContent;
+
   }
   function lockAdmin(message) {
     adminKey = null; store.set(ADMIN_KEY, null);
@@ -196,7 +190,7 @@ window.KARMART_REVIEW_ALL = __CONFIG__;
     showAdmin(); render();
   }
   toggle.addEventListener("click", () => {
-    if (adminKey) return lockAdmin("Left admin mode.");
+    if (adminKey) return lockAdmin("");
     form.hidden = !form.hidden;
     if (!form.hidden) keyInput.focus();
   });
