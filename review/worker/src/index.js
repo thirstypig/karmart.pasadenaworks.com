@@ -3,12 +3,17 @@
 //   GET  /comments?thread=home:en:home   → { comments: [...] } newest first
 //   GET  /comments/all                 → { threads: [{ thread, comments }] } every page with comments
 //   POST /comments {thread, name, text, xPercent?, yPercent?} → { comment }
+//   GET  /comments/admin                 → 200 if Authorization: Bearer <ADMIN_KEY>, else 401
+//   POST /comments/addressed {thread, id, date|null} (admin) → { comment }
+//        date = day the fix went live on Shopify ("YYYY-MM-DD"); null reopens.
+//        Addressed comments stay stored: the panel hides them, /review/ lists them.
 //
 // KV key = thread id, value = JSON array of comments. The thread regex is the
 // only thing standing between a request and the rest of the namespace, so keep
 // it strict. Comments can only be deleted via wrangler (see CLAUDE.md).
+// ADMIN_KEY is a Worker secret (`npx wrangler secret put ADMIN_KEY`).
 
-import { validThread, parseComment, newestFirst, MAX_BODY, MAX_PER_THREAD } from "./lib.js";
+import { validThread, parseComment, parseAddressed, isAdmin, newestFirst, MAX_BODY, MAX_PER_THREAD } from "./lib.js";
 
 function cors(origin, env) {
   const allowed = (env.ALLOWED_ORIGINS || "").split(",").map(s => s.trim()).filter(Boolean);
@@ -16,7 +21,7 @@ function cors(origin, env) {
   return {
     "Access-Control-Allow-Origin": origin,
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Allow-Headers": "Content-Type, Authorization",
     "Access-Control-Max-Age": "86400",
     Vary: "Origin",
   };
@@ -59,6 +64,25 @@ export default {
       if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders });
       if (request.method !== "GET") return json({ error: "Method not allowed" }, 405, { ...corsHeaders, Allow: "GET, OPTIONS" });
       return json({ threads: await readAll(env) }, 200, corsHeaders);
+    }
+    if (url.pathname === "/comments/admin" || url.pathname === "/comments/addressed") {
+      if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders });
+      const want = url.pathname === "/comments/admin" ? "GET" : "POST";
+      if (request.method !== want) return json({ error: "Method not allowed" }, 405, { ...corsHeaders, Allow: `${want}, OPTIONS` });
+      if (!isAdmin(request.headers.get("Authorization"), env.ADMIN_KEY)) return json({ error: "Admin key not accepted" }, 401, corsHeaders);
+      if (want === "GET") return json({ ok: true }, 200, corsHeaders);
+      const raw = await request.text();
+      if (raw.length > MAX_BODY) return json({ error: "Request too large" }, 413, corsHeaders);
+      let body;
+      try { body = JSON.parse(raw); } catch { return json({ error: "Body must be JSON" }, 400, corsHeaders); }
+      const { thread, id, date, error } = parseAddressed(body);
+      if (error) return json({ error }, 400, corsHeaders);
+      const list = await readList(env, thread);
+      const comment = list.find(c => c.id === id);
+      if (!comment) return json({ error: "Comment not found" }, 404, corsHeaders);
+      if (date) comment.addressedAt = date; else delete comment.addressedAt;
+      await env.COMMENTS.put(thread, JSON.stringify(list));
+      return json({ comment }, 200, corsHeaders);
     }
     if (url.pathname !== "/comments") return json({ error: "Not found" }, 404, corsHeaders);
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders });

@@ -21,8 +21,12 @@ import hashlib, json, os, re, shutil
 __all__ = ["head_tags", "copy_assets"]
 
 API = "https://karmart-review.jimmyc316.workers.dev"   # review/worker, KV: karmart-review-COMMENTS
-PASSPHRASE = os.environ.get("KM_PASSPHRASE", "")         # empty = no gate (courtesy lock, not security)
 SALT = "karmart-preview:"
+# Passphrase gate (courtesy lock, NOT security: the hash ships in every page and the
+# static HTML is public). Only the salted SHA-256 is committed, since the repo is public.
+# Change it: KM_PASSPHRASE=newword python3 -c 'import review; print(review._hash())'
+# and paste the result below. KM_PASSPHRASE at build time overrides it.
+GATE_HASH = "9a50adf86988f139c0dd383e4fd0e155b5ede3235c382336f126a6f71f84db5d"
 ASSETS = ("gate.js", "overlay.js")
 HERE = os.path.dirname(os.path.abspath(__file__))
 # Hint appended to the host's staging banner by overlay.js (absent banner = no hint).
@@ -51,11 +55,16 @@ def thread(path, product_ids=None):
     return f"{page_key(path, product_ids)}:en:home"
 
 
+def _hash(passphrase=None):
+    word = passphrase if passphrase is not None else os.environ.get("KM_PASSPHRASE", "")
+    return hashlib.sha256((SALT + word).encode()).hexdigest() if word else GATE_HASH
+
+
 def head_tags(path, product_ids=None):
     cfg = {"api": API, "page": page_key(path, product_ids), "note": NOTE}
     gate = ""
-    if PASSPHRASE:
-        cfg["hash"] = hashlib.sha256((SALT + PASSPHRASE).encode()).hexdigest()
+    if _hash():
+        cfg["hash"] = _hash()
         gate = '<script src="/review/gate.js"></script>\n'
     return (f"<script>window.KARMART_REVIEW={json.dumps(cfg)};</script>\n"
             + gate + '<script src="/review/overlay.js" defer></script>\n')
@@ -90,6 +99,9 @@ def copy_assets(out_dir, pages, product_ids=None):
         json.dump(index, f, indent=1, ensure_ascii=False)
     # JSON inside <script>: escape "<" so a page title can never close the tag.
     cfg = json.dumps({"api": API, "pages": index}, ensure_ascii=False).replace("<", "\\u003c")
-    page = open(os.path.join(HERE, "all.html"), encoding="utf-8").read().replace("__CONFIG__", cfg)
+    gate = (f'<script>window.KARMART_REVIEW={json.dumps({"hash": _hash()})};</script>\n'
+            '<script src="/review/gate.js"></script>') if _hash() else ""
+    with open(os.path.join(HERE, "all.html"), encoding="utf-8") as f:
+        page = f.read().replace("__GATE__", gate).replace("__CONFIG__", cfg)
     with open(os.path.join(dst, "index.html"), "w", encoding="utf-8") as f:
         f.write(page)

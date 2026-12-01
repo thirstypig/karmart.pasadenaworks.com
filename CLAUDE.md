@@ -21,7 +21,11 @@ Output: `site/` (73 pages + `manifest.json` listing path, file and title for eac
 Two builds of an unchanged store are byte-identical (per-request Shopify IDs and the analytics
 beacon are stripped), so a diff in `site/` means the live store changed. Fetches retry on
 Shopify's HTTP 429 throttling.
-Optional courtesy gate: `KM_PASSPHRASE=... python3 build.py` (hash ships in the page; not security).
+**Passphrase gate is on** for every page and `/review/` (the team has the word). Only its salted
+SHA-256 is committed (`GATE_HASH` in `review/__init__.py`), because the repo is public. To change it:
+`KM_PASSPHRASE=newword python3 -c 'import review; print(review._hash())'`, paste the result into
+`GATE_HASH`, rebuild, push. It is a courtesy lock, not security: the HTML is public and a short word
+can be cracked from its hash. Comments are also readable straight from the Worker.
 
 Local test: `python3 -m http.server 8765 -d site` → http://localhost:8765 (the Worker allows that origin).
 
@@ -34,6 +38,8 @@ Local test: `python3 -m http.server 8765 -d site` → http://localhost:8765 (the
   Custom domain `karmart.pasadenaworks.com` (CNAME → thirstypig.github.io), HTTPS enforced.
   `site/` is committed, so always rebuild before pushing.
 - **Worker:** `cd review/worker && npm test && npx wrangler deploy`.
+  Admin key (marks comments addressed): Worker secret `ADMIN_KEY`, set with
+  `npx wrangler secret put ADMIN_KEY`. Not stored in the repo; setting a new one replaces the old.
 
 ## Feature module isolation
 
@@ -53,9 +59,9 @@ The banner hint ("Use the yellow Feedback tab…") is added by `overlay.js`, so 
 ```
 review/
   __init__.py      public API + Worker URL, thread keys, banner hint (only Python entry point)
-  overlay.js       Feedback panel + pins (browser); asks for the reviewer's name once
-  all.html         template for /review/, the all-comments page
-  gate.js          optional passphrase gate (browser)
+  overlay.js       Feedback panel + pins + "How to give feedback" (browser); hides addressed comments
+  all.html         template for /review/: all comments, open/addressed, admin controls
+  gate.js          passphrase gate (browser), on pages and /review/
   tests/           boundary, thread keys, overlay-vs-build key match
   worker/          Cloudflare Worker "karmart-review" (src/, test/, wrangler.toml)
 ```
@@ -70,16 +76,21 @@ node --test review/tests/*.mjs review/worker/test/*.js
 ## Where comments are stored
 
 - Worker: `karmart-review`, https://karmart-review.jimmyc316.workers.dev
-  (`GET`/`POST /comments`, `GET /comments/all`).
+  (`GET`/`POST /comments`, `GET /comments/all`, admin: `GET /comments/admin`, `POST /comments/addressed`).
 - **All feedback in one place:** https://karmart.pasadenaworks.com/review/ lists every comment,
   grouped by page, filterable by name, page or text. Each page link opens with the panel open
   (`?feedback`). A brand-new page's comments can take ~60 s to appear there (KV list caching).
+- **Addressed workflow:** after a fix is published in Shopify, open `/review/`, press "Admin" at the
+  bottom, enter the admin key (remembered in that browser), pick the date the fix went live, and press
+  "Mark addressed". The comment disappears from its page's panel (and its pin), but stays on
+  `/review/` with "Commented <date> · Fixed on Shopify <date>". "Reopen" undoes it. Pin numbers count
+  addressed pins too, so they never shift.
 - Every comment carries the reviewer's `name` (required, max 60 chars, not verified;
   remembered per browser).
 - Storage: Cloudflare KV namespace `karmart-review-COMMENTS` (id `4d25252912594ecbb9245128bf687c0e`),
   dedicated to this project (separate from VIPOK).
 - One KV key per page: `<page>:en:home`, e.g. `home:en:home`, `p-5610878179:en:home` (product id),
-  `c-all-p2:en:home`. The value is a JSON array of `{id, name, text, createdAt, xPercent?, yPercent?}`.
+  `c-all-p2:en:home`. The value is a JSON array of `{id, name, text, createdAt, xPercent?, yPercent?, addressedAt?}` (`addressedAt` = "YYYY-MM-DD").
   `site/review/threads.json` maps each key to its page.
 - CORS allows only `https://karmart.pasadenaworks.com` and `http://localhost:8765`.
 - There is no delete API. To remove comments (from `review/worker/`):

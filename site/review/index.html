@@ -5,19 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>All feedback · KARMART staging</title>
+<script>window.KARMART_REVIEW={"hash": "9a50adf86988f139c0dd383e4fd0e155b5ede3235c382336f126a6f71f84db5d"};</script>
+<script src="/review/gate.js"></script>
 <style>
-  :root { --ink:#1b1b1f; --muted:#5b5b66; --line:#e3e3ea; --bg:#fafafb; --card:#fff; --note:#ffd84d; --note-ink:#1d1600; --link:#1b39ad; }
+  :root { --ink:#1b1b1f; --muted:#5b5b66; --line:#e3e3ea; --bg:#fafafb; --card:#fff; --note:#ffd84d; --note-ink:#1d1600;
+          --link:#1b39ad; --done:#e3f4e8; --done-ink:#14532d; --open:#fff4cc; --open-ink:#5c4400; }
   @media (prefers-color-scheme: dark) {
-    :root { --ink:#ececf1; --muted:#a3a3b0; --line:#34343d; --bg:#141418; --card:#1d1d23; --link:#9db0ff; }
+    :root { --ink:#ececf1; --muted:#a3a3b0; --line:#34343d; --bg:#141418; --card:#1d1d23; --link:#9db0ff;
+            --done:#173323; --done-ink:#a7e3bb; --open:#3a3112; --open-ink:#ffe08a; }
   }
   * { box-sizing: border-box; }
+  [hidden] { display:none !important; }
   body { margin:0; font:15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); }
   header { background:var(--note); color:var(--note-ink); padding:18px 20px; }
   header h1 { margin:0; font-size:20px; }
-  header p { margin:4px 0 0; font-size:14px; }
+  header p { margin:4px 0 0; font-size:14px; max-width:70ch; }
   main { max-width:860px; margin:0 auto; padding:20px; display:grid; gap:16px; }
   .bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }
-  .bar input { font:inherit; padding:8px 12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--ink); min-width:min(320px,100%); }
+  .controls { display:flex; flex-wrap:wrap; gap:8px; }
+  input, select, button { font:inherit; color:var(--ink); }
+  .bar input, .bar select { padding:8px 12px; border:1px solid var(--line); border-radius:8px; background:var(--card); }
+  .bar input { min-width:min(280px,100%); }
   .count { color:var(--muted); font-size:14px; margin:0; }
   section { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
   section h2 { margin:0; font-size:16px; }
@@ -26,72 +34,200 @@
   .path { color:var(--muted); font-size:12px; margin:2px 0 10px; overflow-wrap:anywhere; }
   ol { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
   li { border-top:1px solid var(--line); padding-top:10px; }
-  .meta { color:var(--muted); font-size:13px; }
+  li.done .text { color:var(--muted); }
+  .meta { color:var(--muted); font-size:13px; display:flex; flex-wrap:wrap; gap:4px 8px; align-items:center; }
   .meta b { color:var(--ink); }
-  .pin { display:inline-block; margin-left:6px; padding:0 7px; border-radius:999px; background:var(--note); color:var(--note-ink); font-size:12px; font-weight:600; }
+  .badge { display:inline-block; padding:0 8px; border-radius:999px; font-size:12px; font-weight:600; }
+  .badge.pin { background:var(--note); color:var(--note-ink); }
+  .badge.open { background:var(--open); color:var(--open-ink); }
+  .badge.done { background:var(--done); color:var(--done-ink); }
+  .dates { margin:2px 0 0; color:var(--muted); font-size:13px; }
   .text { margin:4px 0 0; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .admin-row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:6px; font-size:13px; }
+  .admin-row input { padding:3px 6px; border:1px solid var(--line); border-radius:6px; background:var(--bg); }
+  .btn { padding:4px 10px; border:1px solid var(--line); border-radius:6px; background:var(--bg); cursor:pointer; font-size:13px; font-weight:600; }
   .status { color:var(--muted); }
+  footer { max-width:860px; margin:0 auto; padding:0 20px 28px; color:var(--muted); font-size:13px; display:grid; gap:8px; }
+  footer form { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  footer input { padding:5px 8px; border:1px solid var(--line); border-radius:6px; background:var(--card); min-width:240px; }
+  .linkish { background:none; border:0; padding:0; color:var(--muted); text-decoration:underline; cursor:pointer; font-size:13px; }
 </style>
 </head>
 <body>
 <header>
   <h1>All feedback</h1>
-  <p>Every comment on the KARMART staging copy, newest activity first. Open a page to see its pins in place.</p>
+  <p>Every comment on the KARMART staging copy, newest activity first. Open a page to see its pins in place.
+     Addressed comments leave the page they were made on but stay here, with the date the fix went live on the store.</p>
 </header>
 <main>
   <div class="bar">
     <p class="count" id="count" role="status">Loading…</p>
-    <input id="filter" type="search" placeholder="Filter by name, page or text" aria-label="Filter comments">
+    <div class="controls">
+      <select id="state" aria-label="Show">
+        <option value="all">All comments</option>
+        <option value="open">Open only</option>
+        <option value="done">Addressed only</option>
+      </select>
+      <input id="filter" type="search" placeholder="Filter by name, page or text" aria-label="Filter comments">
+    </div>
   </div>
   <div id="list"></div>
 </main>
+<footer>
+  <p id="admin-status" role="status"></p>
+  <form id="admin-form" hidden>
+    <label for="admin-key">Admin key</label>
+    <input id="admin-key" type="password" autocomplete="off">
+    <button class="btn" type="submit">Unlock</button>
+    <button class="btn" type="button" id="admin-cancel">Cancel</button>
+  </form>
+  <div><button class="linkish" type="button" id="admin-toggle">Admin</button></div>
+</footer>
 <script>
 window.KARMART_REVIEW_ALL = {"api": "https://karmart-review.jimmyc316.workers.dev", "pages": {"home:en:home": {"url": "/", "path": "/", "title": "KARMART"}, "c-list:en:home": {"url": "/collections/", "path": "/collections", "title": "Collections"}, "contact:en:home": {"url": "/pages/contact", "path": "/pages/contact", "title": "Contact"}, "privacy-policy:en:home": {"url": "/policies/privacy-policy", "path": "/policies/privacy-policy", "title": "Privacy policy"}, "p-5612123363:en:home": {"url": "/products/baby-bright-almond-avocado-shower-scrub-350ml-salt-body-scrub-wash", "path": "/products/baby-bright-almond-avocado-shower-scrub-350ml-salt-body-scrub-wash", "title": "BABY BRIGHT Almond Avocado Shower Scrub 350ml | Body Scrub"}, "p-5612385507:en:home": {"url": "/products/baby-bright-yuzu-lemon-sun-lotion-spf30-pa-160ml-lightweight-body-sunscreen", "path": "/products/baby-bright-yuzu-lemon-sun-lotion-spf30-pa-160ml-lightweight-body-sunscreen", "title": "BABY BRIGHT Yuzu Lemon Sun Lotion SPF30 | Body Sunscreen"}, "p-5609632995:en:home": {"url": "/products/browit-glam-gala-10-color-eyeshadow-palette-matte-shimmer-glitter", "path": "/products/browit-glam-gala-10-color-eyeshadow-palette-matte-shimmer-glitter", "title": "BROWIT Glam Gala 10-Color Eyeshadow Palette"}, "p-5610550499:en:home": {"url": "/products/baby-bright-mousse-brow-powder-pencil-twist-up-powder-brow-with-spoolie", "path": "/products/baby-bright-mousse-brow-powder-pencil-twist-up-powder-brow-with-spoolie", "title": "BABY BRIGHT Mousse Brow Powder Pencil | Twist-Up Brow"}, "p-5610878179:en:home": {"url": "/products/baby-bright-body-cleanser-450ml-scented-shower-gel", "path": "/products/baby-bright-body-cleanser-450ml-scented-shower-gel", "title": "BABY BRIGHT Body Cleanser 450ml | Scented Shower Gel"}, "p-5611140323:en:home": {"url": "/products/baby-bright-grape-raspberry-body-lotion-450ml-lightweight-body-moisturizer", "path": "/products/baby-bright-grape-raspberry-body-lotion-450ml-lightweight-body-moisturizer", "title": "BABY BRIGHT Grape Raspberry Body Lotion 450ml"}, "p-5612877027:en:home": {"url": "/products/baby-bright-anti-acne-dragon-blood-cleansing-foam-120g-oil-control-face-wash", "path": "/products/baby-bright-anti-acne-dragon-blood-cleansing-foam-120g-oil-control-face-wash", "title": "BABY BRIGHT Dragon Blood Cleansing Foam 120g | Face Wash"}, "p-5680280803:en:home": {"url": "/products/cathy-doll-x-maeng-ink-lip-gloss-high-shine-pigmented-gloss", "path": "/products/cathy-doll-x-maeng-ink-lip-gloss-high-shine-pigmented-gloss", "title": "CATHY DOLL x MAENG Ink Lip Gloss | High-Shine Gloss"}, "p-5613368547:en:home": {"url": "/products/baby-bright-roll-on-serum-50ml-underarm-deodorant-serum", "path": "/products/baby-bright-roll-on-serum-50ml-underarm-deodorant-serum", "title": "BABY BRIGHT Roll-On Serum 50ml | Underarm Deodorant"}, "p-5614023907:en:home": {"url": "/products/cathy-doll-moonlit-gloss-shimmer-lip-gloss", "path": "/products/cathy-doll-moonlit-gloss-shimmer-lip-gloss", "title": "CATHY DOLL Moonlit Gloss | Shimmer Lip Gloss"}, "p-5614482659:en:home": {"url": "/products/cathy-doll-cc-body-sun-primer-spf50-pa-140ml-tone-up-body-sunscreen", "path": "/products/cathy-doll-cc-body-sun-primer-spf50-pa-140ml-tone-up-body-sunscreen", "title": "CATHY DOLL CC Body Sun Primer SPF50+ | Tone-Up Body SPF"}, "p-5615006947:en:home": {"url": "/products/cathy-doll-eye-baby-eye-shimmer-eye-stick-aegyo-sal-liner", "path": "/products/cathy-doll-eye-baby-eye-shimmer-eye-stick-aegyo-sal-liner", "title": "CATHY DOLL Eye Baby Eye | Shimmer Stick & Aegyo-Sal Liner"}, "p-5615498467:en:home": {"url": "/products/cathy-doll-cheers-around-trio-eye-palette-matte-shimmer-glitter", "path": "/products/cathy-doll-cheers-around-trio-eye-palette-matte-shimmer-glitter", "title": "CATHY DOLL Cheers Around Trio Eye Palette"}, "p-5615924451:en:home": {"url": "/products/cathy-doll-born-to-blink-lip-click-glimmering-tinted-lip-balm", "path": "/products/cathy-doll-born-to-blink-lip-click-glimmering-tinted-lip-balm", "title": "CATHY DOLL Born to Blink Lip Click | Tinted Lip Balm"}, "p-5678904547:en:home": {"url": "/products/cathy-doll-x-maeng-fix-fill-setting-spray-50ml-long-wear-makeup-setting-mist", "path": "/products/cathy-doll-x-maeng-fix-fill-setting-spray-50ml-long-wear-makeup-setting-mist", "title": "CATHY DOLL x MAENG Fix & Fill Setting Spray 50ml"}, "p-5680084195:en:home": {"url": "/products/cathy-doll-x-maeng-curvy-metal-mascara-curl-volume-12h-wear", "path": "/products/cathy-doll-x-maeng-curvy-metal-mascara-curl-volume-12h-wear", "title": "CATHY DOLL x MAENG Curvy Metal Mascara | Curl & Volume"}, "p-5680215267:en:home": {"url": "/products/cathy-doll-x-maeng-smooth-blur-lip-liner-creamy-blurring-lip-pencil", "path": "/products/cathy-doll-x-maeng-smooth-blur-lip-liner-creamy-blurring-lip-pencil", "title": "CATHY DOLL x MAENG Smooth Blur Lip Liner"}, "p-5680379107:en:home": {"url": "/products/cathy-doll-x-maeng-whip-matte-lip-mousse-soft-matte-lip-color", "path": "/products/cathy-doll-x-maeng-whip-matte-lip-mousse-soft-matte-lip-color", "title": "CATHY DOLL x MAENG Whip Matte Lip | Soft-Matte Lip Color"}, "p-0215630051:en:home": {"url": "/products/cathy-doll-acne-oil-control-v-line-hydrogel-mask", "path": "/products/cathy-doll-acne-oil-control-v-line-hydrogel-mask", "title": "CATHY DOLL V-Line Hydrogel Mask | Oil Control Care"}, "p-0206258403:en:home": {"url": "/products/cathy-doll-not-too-much-matte-lip", "path": "/products/cathy-doll-not-too-much-matte-lip", "title": "CATHY DOLL Not Too Much Matte Lip | Soft Matte Lipstick"}, "p-0198066403:en:home": {"url": "/products/cathy-doll-sunday-lip-oil-spf50-pa", "path": "/products/cathy-doll-sunday-lip-oil-spf50-pa", "title": "CATHY DOLL Sunday Lip Oil SPF50+ PA++++ | Glossy Lip SPF"}, "p-0171786467:en:home": {"url": "/products/cathy-doll-vit-c-plumping-lip-oil", "path": "/products/cathy-doll-vit-c-plumping-lip-oil", "title": "CATHY DOLL Vit C Plumping Lip Oil | Glossy Hydration"}, "p-0159957219:en:home": {"url": "/products/cathy-doll-filler-lip-booster", "path": "/products/cathy-doll-filler-lip-booster", "title": "CATHY DOLL Filler Lip Booster | Glossy Plump-Look Lip Care"}, "p-0146850019:en:home": {"url": "/products/cathy-doll-big-bear-jelly-balm", "path": "/products/cathy-doll-big-bear-jelly-balm", "title": "CATHY DOLL Big Bear Jelly Balm | Dewy Lip & Cheek Balm"}, "p-0131317987:en:home": {"url": "/products/cathy-doll-shiny-bear-lip-moist", "path": "/products/cathy-doll-shiny-bear-lip-moist", "title": "CATHY DOLL Shiny Bear Lip Moist | Glossy Jelly Lip Balm"}, "p-8333599971:en:home": {"url": "/products/cathy-doll-sundrop-melablush-spf-50-pa-liquid-sunscreen-blush", "path": "/products/cathy-doll-sundrop-melablush-spf-50-pa-liquid-sunscreen-blush", "title": "CATHY DOLL Sundrop Melablush SPF50+ | Liquid Blush"}, "p-8290968803:en:home": {"url": "/products/cathy-doll-x-alie-blackcobra-arch-lash-curler-mascara-black-8g-2-in-1-lash-curler-mascara-curled-all-day-water-resistant-no-smudge", "path": "/products/cathy-doll-x-alie-blackcobra-arch-lash-curler-mascara-black-8g-2-in-1-lash-curler-mascara-curled-all-day-water-resistant-no-smudge", "title": "CATHY DOLL x ALIE Arch Lash Curler Mascara | Black"}, "p-7279944931:en:home": {"url": "/products/cathy-doll-maximal-eyeliner-0-7ml-long-lasting-waterproof-ultra-fine-tip", "path": "/products/cathy-doll-maximal-eyeliner-0-7ml-long-lasting-waterproof-ultra-fine-tip", "title": "CATHY DOLL Maximal Eyeliner | Waterproof Fine Tip"}, "p-7237772515:en:home": {"url": "/products/cathy-doll-cc-cream-spf-50-pa-speed-white-50ml-brightening-tone-up-oil-free-sun-protection", "path": "/products/cathy-doll-cc-cream-spf-50-pa-speed-white-50ml-brightening-tone-up-oil-free-sun-protection", "title": "CATHY DOLL CC Cream SPF50+ PA++++ | Tone-Up CC Cream"}, "p-7187211491:en:home": {"url": "/products/cathy-doll-invisiblur-sun-matte-spf-50-pa-vegan-matte-sunscreen-oil-control-pore-blurring-no-white-cast", "path": "/products/cathy-doll-invisiblur-sun-matte-spf-50-pa-vegan-matte-sunscreen-oil-control-pore-blurring-no-white-cast", "title": "CATHY DOLL Invisiblur Sun Matte SPF50+ | Matte Sunscreen"}, "p-7139697891:en:home": {"url": "/products/cathy-doll-hydrofill-sun-serum-spf50-pa", "path": "/products/cathy-doll-hydrofill-sun-serum-spf50-pa", "title": "CATHY DOLL Hydrofill Sun Serum SPF50+ PA++++"}, "p-7090054371:en:home": {"url": "/products/cathy-doll-ultra-light-sun-fluid-spf50-pa", "path": "/products/cathy-doll-ultra-light-sun-fluid-spf50-pa", "title": "CATHY DOLL Ultra Light Sun Fluid SPF50+ PA++++"}, "p-7031694563:en:home": {"url": "/products/cathy-doll-ultra-light-sun-mist-spf50-pa-40ml", "path": "/products/cathy-doll-ultra-light-sun-mist-spf50-pa-40ml", "title": "CATHY DOLL Ultra Light Sun Mist SPF50+ | Sunscreen Spray"}, "p-6766798051:en:home": {"url": "/products/cathy-doll-cc-glow-sun-primer-spf-50-pa-2-niacinamide-vitamin-c-brightening-tone-up-pore-blurring-hydrating-sunscreen-primer", "path": "/products/cathy-doll-cc-glow-sun-primer-spf-50-pa-2-niacinamide-vitamin-c-brightening-tone-up-pore-blurring-hydrating-sunscreen-primer", "title": "CATHY DOLL CC Glow Sun Primer SPF50+ | Tone-Up Primer"}, "p-6699263203:en:home": {"url": "/products/baby-bright-rejulight-skin-boosting-serum-0-7-pdrn-7ml-glass-skin-hydration-with-niacinamide-centella-ceramide-brightening-plumping-anti-wrinkle-serum", "path": "/products/baby-bright-rejulight-skin-boosting-serum-0-7-pdrn-7ml-glass-skin-hydration-with-niacinamide-centella-ceramide-brightening-plumping-anti-wrinkle-serum", "title": "BABY BRIGHT Rejulight Skin Boosting Serum | Glass Glow"}, "p-6668395747:en:home": {"url": "/products/baby-bright-rejulight-ampoule-eye-mask-1-pair-2pcs-salmon-dna-pdrn-niacinamide-grape-seed-snail-mucin-hydrating-anti-wrinkle-plumping-eye-care", "path": "/products/baby-bright-rejulight-ampoule-eye-mask-1-pair-2pcs-salmon-dna-pdrn-niacinamide-grape-seed-snail-mucin-hydrating-anti-wrinkle-plumping-eye-care", "title": "BABY BRIGHT Rejulight Ampoule Eye Mask | Hydrating Care"}, "p-6629958883:en:home": {"url": "/products/baby-bright-fill-lagen-hydrogel-mask-vita-drip-20g-x-6-niacinamide-vitamin-a-b5-c-e-hydrogel-sheet-mask", "path": "/products/baby-bright-fill-lagen-hydrogel-mask-vita-drip-20g-x-6-niacinamide-vitamin-a-b5-c-e-hydrogel-sheet-mask", "title": "BABY BRIGHT Fill-Lagen Hydrogel Mask | Hydration & Radiance"}, "p-6594700515:en:home": {"url": "/products/baby-bright-fill-lagen-hydrogel-mask-rejulight", "path": "/products/baby-bright-fill-lagen-hydrogel-mask-rejulight", "title": "BABY BRIGHT Fill-Lagen Hydrogel Mask | Hydration & Glow"}, "p-6579102947:en:home": {"url": "/products/baby-bright-fill-lagen-hydrogel-mask-sculptight-20g-x-6-firming-tightening-anti-wrinkle-hydrogel-sheet-mask", "path": "/products/baby-bright-fill-lagen-hydrogel-mask-sculptight-20g-x-6-firming-tightening-anti-wrinkle-hydrogel-sheet-mask", "title": "BABY BRIGHT Fill-Lagen Hydrogel Mask | Sculpting & Hydration"}, "p-6186509539:en:home": {"url": "/products/baby-bright-rejulight-eye-roller-serum-7ml-brightening-under-eye-serum-with-salmon-dna-pdrn-peptide-complex-cooling-metal-roller", "path": "/products/baby-bright-rejulight-eye-roller-serum-7ml-brightening-under-eye-serum-with-salmon-dna-pdrn-peptide-complex-cooling-metal-roller", "title": "BABY BRIGHT Rejulight Eye Roller Serum | Under-Eye Care"}, "p-6171927779:en:home": {"url": "/products/baby-bright-dark-spot-roller-serum-lemon-vit-c-15ml-exfoliating-brightening-dark-spot-correction", "path": "/products/baby-bright-dark-spot-roller-serum-lemon-vit-c-15ml-exfoliating-brightening-dark-spot-correction", "title": "BABY BRIGHT Dark Spot Roller Serum | Lemon & Vitamin C"}, "p-6091515107:en:home": {"url": "/products/baby-bright-eye-roller-serum-with-aloe-vera-collagen-15ml-cooling-metal-roller-de-puffing-firming-hydrating-under-eye-serum", "path": "/products/baby-bright-eye-roller-serum-with-aloe-vera-collagen-15ml-cooling-metal-roller-de-puffing-firming-hydrating-under-eye-serum", "title": "BABY BRIGHT Eye Roller Serum | Cooling & Hydrating"}, "p-6066250979:en:home": {"url": "/products/baby-bright-eyeshadow-palette-6-colors-matte-shimmer-glitter-finishes-high-pigment-long-wear", "path": "/products/baby-bright-eyeshadow-palette-6-colors-matte-shimmer-glitter-finishes-high-pigment-long-wear", "title": "BABY BRIGHT 6-Color Eyeshadow Palette | Matte & Shimmer"}, "p-6056715491:en:home": {"url": "/products/baby-bright-exowhite-cushion-blend-multi-use-cushion-tint-with-milk-exosome-niacinamide-hyaluronic-acid-4ml", "path": "/products/baby-bright-exowhite-cushion-blend-multi-use-cushion-tint-with-milk-exosome-niacinamide-hyaluronic-acid-4ml", "title": "BABY BRIGHT Exowhite Cushion Blend | Multi-Use Cushion Tint"}, "p-5988656355:en:home": {"url": "/products/baby-bright-plump-rejulight-jelly-tint-glossy-plumping-hydrating-multi-use", "path": "/products/baby-bright-plump-rejulight-jelly-tint-glossy-plumping-hydrating-multi-use", "title": "BABY BRIGHT Plump Rejulight Jelly Tint | Glossy Lip Tint"}, "p-5979350243:en:home": {"url": "/products/baby-bright-rejulight-jelly-tint-3g-plumping-glossy-tint-with-salmon-dna-hydration-collagen-boost", "path": "/products/baby-bright-rejulight-jelly-tint-3g-plumping-glossy-tint-with-salmon-dna-hydration-collagen-boost", "title": "BABY BRIGHT Rejulight Jelly Tint | Glossy Lip Tint"}, "p-5937538275:en:home": {"url": "/products/baby-bright-rejulight-bright-glow-primer-foundation-spf-50-pa-30g-4-in-1-blurring-hydrating-uv-protection", "path": "/products/baby-bright-rejulight-bright-glow-primer-foundation-spf-50-pa-30g-4-in-1-blurring-hydrating-uv-protection", "title": "BABY BRIGHT Rejulight Bright & Glow Primer SPF50+"}, "p-5897102563:en:home": {"url": "/products/baby-bright-rejulight-bright-glow-powder-pact-spf-50-pa-2-in-1-foundation-highlighter-matte-glow", "path": "/products/baby-bright-rejulight-bright-glow-powder-pact-spf-50-pa-2-in-1-foundation-highlighter-matte-glow", "title": "BABY BRIGHT Rejulight Bright & Glow Powder Pact SPF50+"}, "p-5866530019:en:home": {"url": "/products/baby-bright-rejulight-sun-glow-spf-50-pa-lightweight-serum-sunscreen-with-pdrn-vitamin-c-niacinamide", "path": "/products/baby-bright-rejulight-sun-glow-spf-50-pa-lightweight-serum-sunscreen-with-pdrn-vitamin-c-niacinamide", "title": "BABY BRIGHT Rejulight Sun Glow SPF50+ PA++++"}, "p-5833139427:en:home": {"url": "/products/baby-bright-melabright-matte-sun-stick-spf-50-pa-33g-oil-free-matte-finish-pore-blurring-long-lasting", "path": "/products/baby-bright-melabright-matte-sun-stick-spf-50-pa-33g-oil-free-matte-finish-pore-blurring-long-lasting", "title": "BABY BRIGHT Melabright Matte Sun Stick SPF50+ PA++++"}, "p-5762655459:en:home": {"url": "/products/browit-ultra-fine-duo-eyebrow-pencil-mascara-dark-brown-2-in-1-precision-nourishment", "path": "/products/browit-ultra-fine-duo-eyebrow-pencil-mascara-dark-brown-2-in-1-precision-nourishment", "title": "BROWIT Ultra Fine Duo Eyebrow Pencil & Mascara | Dark Brown"}, "p-5735261411:en:home": {"url": "/products/browit-pro-slim-brow-pencil-wood-brown-ultra-soft-long-wear", "path": "/products/browit-pro-slim-brow-pencil-wood-brown-ultra-soft-long-wear", "title": "BROWIT Pro Slim Brow Pencil | Long-Wear Wood Brown"}, "p-5680866531:en:home": {"url": "/products/browit-duo-brow-eyeliner-just-coffee-dual-ended-24h-waterproof", "path": "/products/browit-duo-brow-eyeliner-just-coffee-dual-ended-24h-waterproof", "title": "BROWIT Duo Brow & Eyeliner | 24H Waterproof Just Coffee"}, "p-5662287075:en:home": {"url": "/products/browit-professional-duo-mascara-sexy-black-24h-waterproof-lengthening-curling", "path": "/products/browit-professional-duo-mascara-sexy-black-24h-waterproof-lengthening-curling", "title": "BROWIT Professional Duo Mascara | 24H Waterproof Sexy Black"}, "c-all:en:home": {"url": "/collections/all", "path": "/collections/all", "title": "Products"}, "c-all-p2:en:home": {"url": "/collections/all-page-2", "path": "/collections/all?page=2", "title": "Products – Page 2"}, "c-all-p3:en:home": {"url": "/collections/all-page-3", "path": "/collections/all?page=3", "title": "Products – Page 3"}, "c-babybright:en:home": {"url": "/collections/babybright", "path": "/collections/babybright", "title": "Baby Bright | Thai Lip Tints, Skincare & Body Care"}, "c-babybright-p2:en:home": {"url": "/collections/babybright-page-2", "path": "/collections/babybright?page=2", "title": "Baby Bright | Thai Lip Tints, Skincare & Body Care – Page 2"}, "c-body-care:en:home": {"url": "/collections/body-care", "path": "/collections/body-care", "title": "Body Care | Body Scrub, Lotion, Body Wash & Body SPF"}, "c-browit:en:home": {"url": "/collections/browit", "path": "/collections/browit", "title": "Browit | Brow Pencils, Mascara & Eyeshadow"}, "c-cathydoll:en:home": {"url": "/collections/cathydoll", "path": "/collections/cathydoll", "title": "Cathy Doll | Sunscreen, Lip Oils & Cathy Doll x MAENG"}, "c-cathydoll-p2:en:home": {"url": "/collections/cathydoll-page-2", "path": "/collections/cathydoll?page=2", "title": "Cathy Doll | Sunscreen, Lip Oils & Cathy Doll x MAENG – Page 2"}, "c-eye-makeup:en:home": {"url": "/collections/eye-makeup", "path": "/collections/eye-makeup", "title": "Eye Makeup | Brow, Eyeliner, Mascara & Palettes"}, "c-face-makeup:en:home": {"url": "/collections/face-makeup", "path": "/collections/face-makeup", "title": "Face Makeup | Primer, CC Cream, Blush & Setting Spray"}, "c-lip:en:home": {"url": "/collections/lip", "path": "/collections/lip", "title": "Lip | Jelly Tints, Lip Oils, Gloss & Matte Lip"}, "c-lip-spf:en:home": {"url": "/collections/lip-spf", "path": "/collections/lip-spf", "title": "Lip SPF"}, "c-skincare:en:home": {"url": "/collections/skincare", "path": "/collections/skincare", "title": "Skincare | Hydrogel Masks, Serums & Cleansers"}, "c-sunscreen:en:home": {"url": "/collections/sunscreen", "path": "/collections/sunscreen", "title": "Sunscreen | SPF50+ Fluids, Mists & Sticks from Thailand"}}};
 (function () {
   // Comments are untrusted input: rendered with textContent only.
   const cfg = window.KARMART_REVIEW_ALL;
-  const list = document.getElementById("list"), count = document.getElementById("count"), filter = document.getElementById("filter");
+  const API = cfg.api.replace(/\/$/, "");
+  const ADMIN_KEY = "karmart-review-admin";
+  const $ = id => document.getElementById(id);
+  const list = $("list"), count = $("count"), filter = $("filter"), state = $("state");
   const el = (tag, props = {}, kids = []) => { const n = Object.assign(document.createElement(tag), props); kids.forEach(k => n.append(k)); return n; };
   const fmt = iso => { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }); };
+  // addressedAt is a calendar day ("2026-12-03"): format it as that day, not as UTC midnight.
+  const fmtDay = day => { const [y, m, d] = String(day).split("-").map(Number); const t = new Date(y, m - 1, d); return isNaN(t) ? day : t.toLocaleDateString(undefined, { dateStyle: "medium" }); };
+  const today = () => { const t = new Date(); return new Date(t - t.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+  const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+                  set(k, v) { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch {} } };
   let threads = [];
+  let adminKey = store.get(ADMIN_KEY);
+
+  async function api(path, init = {}) {
+    const headers = { ...(init.headers || {}) };
+    if (adminKey && path !== "/comments/all") headers.Authorization = "Bearer " + adminKey;
+    const r = await fetch(API + path, { ...init, headers });
+    const b = await r.json().catch(() => ({}));
+    if (!r.ok) { const e = new Error(b.error || `Request failed (${r.status})`); e.status = r.status; throw e; }
+    return b;
+  }
+
+  function adminControls(t, c, li) {
+    const row = el("div", { className: "admin-row" });
+    const msg = el("span", { className: "status" });
+    if (c.addressedAt) {
+      const reopen = el("button", { className: "btn", type: "button", textContent: "Reopen" });
+      reopen.addEventListener("click", () => setAddressed(t, c, null, msg, reopen));
+      row.append(reopen, msg);
+    } else {
+      const id = "d-" + c.id;
+      const date = el("input", { type: "date", id, value: today(), max: today() });
+      const mark = el("button", { className: "btn", type: "button", textContent: "Mark addressed" });
+      mark.addEventListener("click", () => setAddressed(t, c, date.value, msg, mark));
+      row.append(el("label", { htmlFor: id, textContent: "Fixed on Shopify" }), date, mark, msg);
+    }
+    li.append(row);
+  }
+
+  async function setAddressed(t, c, date, msg, btn) {
+    if (date === "") { msg.textContent = "Pick the date the fix went live."; return; }
+    btn.disabled = true;
+    msg.textContent = "Saving…";
+    try {
+      const { comment } = await api("/comments/addressed", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ thread: t.thread, id: c.id, date }),
+      });
+      Object.keys(c).forEach(k => delete c[k]);
+      Object.assign(c, comment);
+      render();
+    } catch (err) {
+      if (err.status === 401) lockAdmin("That admin key was not accepted.");
+      else { msg.textContent = err.message; btn.disabled = false; }
+    }
+  }
 
   function render() {
     const q = filter.value.trim().toLowerCase();
+    const want = state.value;
     list.replaceChildren();
     let shownPages = 0, shownComments = 0;
     for (const t of threads) {
       const page = cfg.pages[t.thread] || { url: null, title: t.thread, path: t.thread };
       const pageHit = !q || (page.title + " " + page.path).toLowerCase().includes(q);
-      const comments = t.comments.filter(c => pageHit || (c.name + " " + c.text).toLowerCase().includes(q));
+      const comments = t.comments.filter(c =>
+        (want === "all" || (want === "done") === Boolean(c.addressedAt)) &&
+        (pageHit || (c.name + " " + c.text).toLowerCase().includes(q)));
       if (!comments.length) continue;
       shownPages++; shownComments += comments.length;
       const title = page.url ? el("a", { href: page.url + "?feedback", textContent: page.title }) : document.createTextNode(page.title);
       const ol = el("ol");
+      // Numbered over every pin, addressed or not, so "Pin 3" matches the panel on the page.
       const pins = t.comments.filter(c => typeof c.xPercent === "number").sort((a, b) => a.createdAt.localeCompare(b.createdAt));
       for (const c of comments) {
-        const meta = el("div", { className: "meta" }, [el("b", { textContent: c.name || "Anonymous" }), " · " + fmt(c.createdAt)]);
+        const meta = el("div", { className: "meta" }, [el("b", { textContent: c.name || "Anonymous" })]);
+        meta.append(c.addressedAt ? el("span", { className: "badge done", textContent: "Addressed" })
+                                  : el("span", { className: "badge open", textContent: "Open" }));
         const n = pins.indexOf(c);
-        if (n >= 0) meta.append(el("span", { className: "pin", textContent: `Pin ${n + 1}` }));
-        ol.append(el("li", {}, [meta, el("p", { className: "text", textContent: c.text })]));
+        if (n >= 0) meta.append(el("span", { className: "badge pin", textContent: `Pin ${n + 1}` }));
+        const dates = el("p", { className: "dates", textContent: "Commented " + fmt(c.createdAt)
+          + (c.addressedAt ? " · Fixed on Shopify " + fmtDay(c.addressedAt) : "") });
+        const li = el("li", { className: c.addressedAt ? "done" : "" }, [meta, dates, el("p", { className: "text", textContent: c.text })]);
+        if (adminKey) adminControls(t, c, li);
+        ol.append(li);
       }
       list.append(el("section", {}, [el("h2", {}, [title]), el("p", { className: "path", textContent: page.path }), ol]));
     }
-    const total = threads.reduce((n, t) => n + t.comments.length, 0);
+    const all = threads.flatMap(t => t.comments);
+    const done = all.filter(c => c.addressedAt).length;
     const n = (k, word) => `${k} ${word}${k === 1 ? "" : "s"}`;
-    count.textContent = q
-      ? `${shownComments} of ${n(total, "comment")} match, on ${n(shownPages, "page")}.`
-      : `${n(total, "comment")} on ${n(threads.length, "page")}.`;
-    if (!shownPages && !q) list.append(el("p", { className: "status", textContent: "No comments yet." }));
+    const summary = `${all.length - done} open, ${done} addressed, on ${n(threads.length, "page")}.`;
+    count.textContent = q || want !== "all" ? `Showing ${n(shownComments, "comment")} on ${n(shownPages, "page")} · ${summary}` : summary;
+    if (!shownPages) list.append(el("p", { className: "status", textContent: all.length ? "No comments match." : "No comments yet." }));
   }
 
-  fetch(cfg.api.replace(/\/$/, "") + "/comments/all")
-    .then(r => r.json().then(b => { if (!r.ok) throw new Error(b.error || `Request failed (${r.status})`); return b; }))
+  // ---------- admin (marks comments addressed; key is a Worker secret) ----------
+  const form = $("admin-form"), keyInput = $("admin-key"), adminStatus = $("admin-status"), toggle = $("admin-toggle");
+  function showAdmin() {
+    toggle.textContent = adminKey ? "Leave admin mode" : "Admin";
+    adminStatus.textContent = adminKey ? "Admin mode: you can mark comments addressed or reopen them." : adminStatus.textContent;
+  }
+  function lockAdmin(message) {
+    adminKey = null; store.set(ADMIN_KEY, null);
+    adminStatus.textContent = message || "";
+    showAdmin(); render();
+  }
+  toggle.addEventListener("click", () => {
+    if (adminKey) return lockAdmin("Left admin mode.");
+    form.hidden = !form.hidden;
+    if (!form.hidden) keyInput.focus();
+  });
+  $("admin-cancel").addEventListener("click", () => { form.hidden = true; toggle.focus(); });
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    adminKey = keyInput.value.trim();
+    if (!adminKey) return;
+    adminStatus.textContent = "Checking…";
+    try {
+      await api("/comments/admin");
+      store.set(ADMIN_KEY, adminKey);
+      keyInput.value = ""; form.hidden = true;
+      adminStatus.textContent = "";
+      showAdmin(); render();
+    } catch (err) {
+      lockAdmin(err.status === 401 ? "That admin key was not accepted." : err.message);
+    }
+  });
+
+  api("/comments/all")
     .then(b => {
-      threads = (b.threads || []).sort((a, b2) => (b2.comments[0]?.createdAt || "").localeCompare(a.comments[0]?.createdAt || ""));
+      const latest = t => t.comments.reduce((m, c) => (c.addressedAt && c.addressedAt > m ? c.addressedAt : c.createdAt > m ? c.createdAt : m), "");
+      threads = (b.threads || []).sort((a, b2) => latest(b2).localeCompare(latest(a)));
       render();
     })
     .catch(err => { count.textContent = "Couldn't load comments: " + err.message; });
   filter.addEventListener("input", render);
+  state.addEventListener("change", render);
+  showAdmin();
 })();
 </script>
 </body>

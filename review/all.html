@@ -5,19 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>All feedback · KARMART staging</title>
+__GATE__
 <style>
-  :root { --ink:#1b1b1f; --muted:#5b5b66; --line:#e3e3ea; --bg:#fafafb; --card:#fff; --note:#ffd84d; --note-ink:#1d1600; --link:#1b39ad; }
+  :root { --ink:#1b1b1f; --muted:#5b5b66; --line:#e3e3ea; --bg:#fafafb; --card:#fff; --note:#ffd84d; --note-ink:#1d1600;
+          --link:#1b39ad; --done:#e3f4e8; --done-ink:#14532d; --open:#fff4cc; --open-ink:#5c4400; }
   @media (prefers-color-scheme: dark) {
-    :root { --ink:#ececf1; --muted:#a3a3b0; --line:#34343d; --bg:#141418; --card:#1d1d23; --link:#9db0ff; }
+    :root { --ink:#ececf1; --muted:#a3a3b0; --line:#34343d; --bg:#141418; --card:#1d1d23; --link:#9db0ff;
+            --done:#173323; --done-ink:#a7e3bb; --open:#3a3112; --open-ink:#ffe08a; }
   }
   * { box-sizing: border-box; }
+  [hidden] { display:none !important; }
   body { margin:0; font:15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); }
   header { background:var(--note); color:var(--note-ink); padding:18px 20px; }
   header h1 { margin:0; font-size:20px; }
-  header p { margin:4px 0 0; font-size:14px; }
+  header p { margin:4px 0 0; font-size:14px; max-width:70ch; }
   main { max-width:860px; margin:0 auto; padding:20px; display:grid; gap:16px; }
   .bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }
-  .bar input { font:inherit; padding:8px 12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--ink); min-width:min(320px,100%); }
+  .controls { display:flex; flex-wrap:wrap; gap:8px; }
+  input, select, button { font:inherit; color:var(--ink); }
+  .bar input, .bar select { padding:8px 12px; border:1px solid var(--line); border-radius:8px; background:var(--card); }
+  .bar input { min-width:min(280px,100%); }
   .count { color:var(--muted); font-size:14px; margin:0; }
   section { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
   section h2 { margin:0; font-size:16px; }
@@ -26,72 +33,200 @@
   .path { color:var(--muted); font-size:12px; margin:2px 0 10px; overflow-wrap:anywhere; }
   ol { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
   li { border-top:1px solid var(--line); padding-top:10px; }
-  .meta { color:var(--muted); font-size:13px; }
+  li.done .text { color:var(--muted); }
+  .meta { color:var(--muted); font-size:13px; display:flex; flex-wrap:wrap; gap:4px 8px; align-items:center; }
   .meta b { color:var(--ink); }
-  .pin { display:inline-block; margin-left:6px; padding:0 7px; border-radius:999px; background:var(--note); color:var(--note-ink); font-size:12px; font-weight:600; }
+  .badge { display:inline-block; padding:0 8px; border-radius:999px; font-size:12px; font-weight:600; }
+  .badge.pin { background:var(--note); color:var(--note-ink); }
+  .badge.open { background:var(--open); color:var(--open-ink); }
+  .badge.done { background:var(--done); color:var(--done-ink); }
+  .dates { margin:2px 0 0; color:var(--muted); font-size:13px; }
   .text { margin:4px 0 0; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .admin-row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:6px; font-size:13px; }
+  .admin-row input { padding:3px 6px; border:1px solid var(--line); border-radius:6px; background:var(--bg); }
+  .btn { padding:4px 10px; border:1px solid var(--line); border-radius:6px; background:var(--bg); cursor:pointer; font-size:13px; font-weight:600; }
   .status { color:var(--muted); }
+  footer { max-width:860px; margin:0 auto; padding:0 20px 28px; color:var(--muted); font-size:13px; display:grid; gap:8px; }
+  footer form { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  footer input { padding:5px 8px; border:1px solid var(--line); border-radius:6px; background:var(--card); min-width:240px; }
+  .linkish { background:none; border:0; padding:0; color:var(--muted); text-decoration:underline; cursor:pointer; font-size:13px; }
 </style>
 </head>
 <body>
 <header>
   <h1>All feedback</h1>
-  <p>Every comment on the KARMART staging copy, newest activity first. Open a page to see its pins in place.</p>
+  <p>Every comment on the KARMART staging copy, newest activity first. Open a page to see its pins in place.
+     Addressed comments leave the page they were made on but stay here, with the date the fix went live on the store.</p>
 </header>
 <main>
   <div class="bar">
     <p class="count" id="count" role="status">Loading…</p>
-    <input id="filter" type="search" placeholder="Filter by name, page or text" aria-label="Filter comments">
+    <div class="controls">
+      <select id="state" aria-label="Show">
+        <option value="all">All comments</option>
+        <option value="open">Open only</option>
+        <option value="done">Addressed only</option>
+      </select>
+      <input id="filter" type="search" placeholder="Filter by name, page or text" aria-label="Filter comments">
+    </div>
   </div>
   <div id="list"></div>
 </main>
+<footer>
+  <p id="admin-status" role="status"></p>
+  <form id="admin-form" hidden>
+    <label for="admin-key">Admin key</label>
+    <input id="admin-key" type="password" autocomplete="off">
+    <button class="btn" type="submit">Unlock</button>
+    <button class="btn" type="button" id="admin-cancel">Cancel</button>
+  </form>
+  <div><button class="linkish" type="button" id="admin-toggle">Admin</button></div>
+</footer>
 <script>
 window.KARMART_REVIEW_ALL = __CONFIG__;
 (function () {
   // Comments are untrusted input: rendered with textContent only.
   const cfg = window.KARMART_REVIEW_ALL;
-  const list = document.getElementById("list"), count = document.getElementById("count"), filter = document.getElementById("filter");
+  const API = cfg.api.replace(/\/$/, "");
+  const ADMIN_KEY = "karmart-review-admin";
+  const $ = id => document.getElementById(id);
+  const list = $("list"), count = $("count"), filter = $("filter"), state = $("state");
   const el = (tag, props = {}, kids = []) => { const n = Object.assign(document.createElement(tag), props); kids.forEach(k => n.append(k)); return n; };
   const fmt = iso => { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }); };
+  // addressedAt is a calendar day ("2026-12-03"): format it as that day, not as UTC midnight.
+  const fmtDay = day => { const [y, m, d] = String(day).split("-").map(Number); const t = new Date(y, m - 1, d); return isNaN(t) ? day : t.toLocaleDateString(undefined, { dateStyle: "medium" }); };
+  const today = () => { const t = new Date(); return new Date(t - t.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+  const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+                  set(k, v) { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch {} } };
   let threads = [];
+  let adminKey = store.get(ADMIN_KEY);
+
+  async function api(path, init = {}) {
+    const headers = { ...(init.headers || {}) };
+    if (adminKey && path !== "/comments/all") headers.Authorization = "Bearer " + adminKey;
+    const r = await fetch(API + path, { ...init, headers });
+    const b = await r.json().catch(() => ({}));
+    if (!r.ok) { const e = new Error(b.error || `Request failed (${r.status})`); e.status = r.status; throw e; }
+    return b;
+  }
+
+  function adminControls(t, c, li) {
+    const row = el("div", { className: "admin-row" });
+    const msg = el("span", { className: "status" });
+    if (c.addressedAt) {
+      const reopen = el("button", { className: "btn", type: "button", textContent: "Reopen" });
+      reopen.addEventListener("click", () => setAddressed(t, c, null, msg, reopen));
+      row.append(reopen, msg);
+    } else {
+      const id = "d-" + c.id;
+      const date = el("input", { type: "date", id, value: today(), max: today() });
+      const mark = el("button", { className: "btn", type: "button", textContent: "Mark addressed" });
+      mark.addEventListener("click", () => setAddressed(t, c, date.value, msg, mark));
+      row.append(el("label", { htmlFor: id, textContent: "Fixed on Shopify" }), date, mark, msg);
+    }
+    li.append(row);
+  }
+
+  async function setAddressed(t, c, date, msg, btn) {
+    if (date === "") { msg.textContent = "Pick the date the fix went live."; return; }
+    btn.disabled = true;
+    msg.textContent = "Saving…";
+    try {
+      const { comment } = await api("/comments/addressed", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ thread: t.thread, id: c.id, date }),
+      });
+      Object.keys(c).forEach(k => delete c[k]);
+      Object.assign(c, comment);
+      render();
+    } catch (err) {
+      if (err.status === 401) lockAdmin("That admin key was not accepted.");
+      else { msg.textContent = err.message; btn.disabled = false; }
+    }
+  }
 
   function render() {
     const q = filter.value.trim().toLowerCase();
+    const want = state.value;
     list.replaceChildren();
     let shownPages = 0, shownComments = 0;
     for (const t of threads) {
       const page = cfg.pages[t.thread] || { url: null, title: t.thread, path: t.thread };
       const pageHit = !q || (page.title + " " + page.path).toLowerCase().includes(q);
-      const comments = t.comments.filter(c => pageHit || (c.name + " " + c.text).toLowerCase().includes(q));
+      const comments = t.comments.filter(c =>
+        (want === "all" || (want === "done") === Boolean(c.addressedAt)) &&
+        (pageHit || (c.name + " " + c.text).toLowerCase().includes(q)));
       if (!comments.length) continue;
       shownPages++; shownComments += comments.length;
       const title = page.url ? el("a", { href: page.url + "?feedback", textContent: page.title }) : document.createTextNode(page.title);
       const ol = el("ol");
+      // Numbered over every pin, addressed or not, so "Pin 3" matches the panel on the page.
       const pins = t.comments.filter(c => typeof c.xPercent === "number").sort((a, b) => a.createdAt.localeCompare(b.createdAt));
       for (const c of comments) {
-        const meta = el("div", { className: "meta" }, [el("b", { textContent: c.name || "Anonymous" }), " · " + fmt(c.createdAt)]);
+        const meta = el("div", { className: "meta" }, [el("b", { textContent: c.name || "Anonymous" })]);
+        meta.append(c.addressedAt ? el("span", { className: "badge done", textContent: "Addressed" })
+                                  : el("span", { className: "badge open", textContent: "Open" }));
         const n = pins.indexOf(c);
-        if (n >= 0) meta.append(el("span", { className: "pin", textContent: `Pin ${n + 1}` }));
-        ol.append(el("li", {}, [meta, el("p", { className: "text", textContent: c.text })]));
+        if (n >= 0) meta.append(el("span", { className: "badge pin", textContent: `Pin ${n + 1}` }));
+        const dates = el("p", { className: "dates", textContent: "Commented " + fmt(c.createdAt)
+          + (c.addressedAt ? " · Fixed on Shopify " + fmtDay(c.addressedAt) : "") });
+        const li = el("li", { className: c.addressedAt ? "done" : "" }, [meta, dates, el("p", { className: "text", textContent: c.text })]);
+        if (adminKey) adminControls(t, c, li);
+        ol.append(li);
       }
       list.append(el("section", {}, [el("h2", {}, [title]), el("p", { className: "path", textContent: page.path }), ol]));
     }
-    const total = threads.reduce((n, t) => n + t.comments.length, 0);
+    const all = threads.flatMap(t => t.comments);
+    const done = all.filter(c => c.addressedAt).length;
     const n = (k, word) => `${k} ${word}${k === 1 ? "" : "s"}`;
-    count.textContent = q
-      ? `${shownComments} of ${n(total, "comment")} match, on ${n(shownPages, "page")}.`
-      : `${n(total, "comment")} on ${n(threads.length, "page")}.`;
-    if (!shownPages && !q) list.append(el("p", { className: "status", textContent: "No comments yet." }));
+    const summary = `${all.length - done} open, ${done} addressed, on ${n(threads.length, "page")}.`;
+    count.textContent = q || want !== "all" ? `Showing ${n(shownComments, "comment")} on ${n(shownPages, "page")} · ${summary}` : summary;
+    if (!shownPages) list.append(el("p", { className: "status", textContent: all.length ? "No comments match." : "No comments yet." }));
   }
 
-  fetch(cfg.api.replace(/\/$/, "") + "/comments/all")
-    .then(r => r.json().then(b => { if (!r.ok) throw new Error(b.error || `Request failed (${r.status})`); return b; }))
+  // ---------- admin (marks comments addressed; key is a Worker secret) ----------
+  const form = $("admin-form"), keyInput = $("admin-key"), adminStatus = $("admin-status"), toggle = $("admin-toggle");
+  function showAdmin() {
+    toggle.textContent = adminKey ? "Leave admin mode" : "Admin";
+    adminStatus.textContent = adminKey ? "Admin mode: you can mark comments addressed or reopen them." : adminStatus.textContent;
+  }
+  function lockAdmin(message) {
+    adminKey = null; store.set(ADMIN_KEY, null);
+    adminStatus.textContent = message || "";
+    showAdmin(); render();
+  }
+  toggle.addEventListener("click", () => {
+    if (adminKey) return lockAdmin("Left admin mode.");
+    form.hidden = !form.hidden;
+    if (!form.hidden) keyInput.focus();
+  });
+  $("admin-cancel").addEventListener("click", () => { form.hidden = true; toggle.focus(); });
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    adminKey = keyInput.value.trim();
+    if (!adminKey) return;
+    adminStatus.textContent = "Checking…";
+    try {
+      await api("/comments/admin");
+      store.set(ADMIN_KEY, adminKey);
+      keyInput.value = ""; form.hidden = true;
+      adminStatus.textContent = "";
+      showAdmin(); render();
+    } catch (err) {
+      lockAdmin(err.status === 401 ? "That admin key was not accepted." : err.message);
+    }
+  });
+
+  api("/comments/all")
     .then(b => {
-      threads = (b.threads || []).sort((a, b2) => (b2.comments[0]?.createdAt || "").localeCompare(a.comments[0]?.createdAt || ""));
+      const latest = t => t.comments.reduce((m, c) => (c.addressedAt && c.addressedAt > m ? c.addressedAt : c.createdAt > m ? c.createdAt : m), "");
+      threads = (b.threads || []).sort((a, b2) => latest(b2).localeCompare(latest(a)));
       render();
     })
     .catch(err => { count.textContent = "Couldn't load comments: " + err.message; });
   filter.addEventListener("input", render);
+  state.addEventListener("change", render);
+  showAdmin();
 })();
 </script>
 </body>

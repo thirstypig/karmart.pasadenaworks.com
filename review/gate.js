@@ -1,4 +1,5 @@
-// Optional passphrase gate for the KARMART staging copy. Injected by build.py when KM_PASSPHRASE is set.
+// Passphrase gate for the KARMART staging copy. Injected by review.head_tags() and on /review/
+// whenever review/__init__.py has a GATE_HASH (on by default).
 //
 // NOT SECURITY. The expected hash ships in this page, and the page source is
 // public anyway (this staging repo). It keeps casual visitors and

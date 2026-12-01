@@ -1,6 +1,6 @@
 """Thread keys and head tags. Keys must pass the Worker's THREAD_RE, read from
 worker/src/lib.js so the two can't drift apart."""
-import json, os, re, sys, unittest
+import json, os, re, sys, tempfile, unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -86,9 +86,19 @@ class HeadTags(unittest.TestCase):
         self.assertEqual(cfg["page"], "home")
         self.assertEqual(cfg["note"]["target"], "#km-staging-bar")
         self.assertIn("/review/overlay.js", html)
-        if not review.PASSPHRASE:
-            self.assertNotIn("gate.js", html)
-            self.assertNotIn("hash", cfg)
+        # Gate is on by default (committed hash); the gate script loads before the overlay.
+        self.assertEqual(cfg["hash"], review._hash())
+        self.assertRegex(review.GATE_HASH, r"^[0-9a-f]{64}$")
+        self.assertLess(html.index("/review/gate.js"), html.index("/review/overlay.js"))
+
+    def test_all_comments_page_is_gated_too(self):
+        with tempfile.TemporaryDirectory() as out:
+            review.copy_assets(out, [{"path": "/", "file": "index.html", "title": "Home"}])
+            with open(os.path.join(out, "review", "index.html"), encoding="utf-8") as f:
+                page = f.read()
+        self.assertIn("/review/gate.js", page)
+        self.assertIn(review._hash(), page)
+        self.assertNotIn("__GATE__", page)
 
 
 if __name__ == "__main__":

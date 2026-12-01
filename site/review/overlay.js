@@ -3,6 +3,8 @@
 // every staging page by build.py via review.head_tags().
 //
 // Comments are untrusted input: they are rendered with textContent only.
+// Addressed comments (addressedAt set by an admin on /review/) are hidden here;
+// /review/ keeps the full history.
 (function () {
   /**
    * The Worker key for this view's comments: "<page>:<lang>:<route>", e.g. "index:en:portal".
@@ -76,6 +78,11 @@
 .vr-text{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .vr-list .vr-btn{margin-top:6px;padding:3px 8px;font-size:12px}
 .vr-empty{color:var(--vr-muted)}
+.vr-help{border:1px solid var(--vr-line);border-radius:8px;background:var(--bg,#f5f7fc);padding:8px 10px;font-size:13px}
+.vr-help summary{cursor:pointer;font-weight:600;font-size:14px}
+.vr-help ol{margin:8px 0 0;padding-left:20px;display:grid;gap:4px}
+.vr-foot{margin:auto 0 0;padding-top:8px;border-top:1px solid var(--vr-line);font-size:13px}
+.vr-foot a{color:var(--vr-muted)}
 #vr-pins{position:absolute;left:0;top:0;width:100%;z-index:2147482999;pointer-events:none}
 .vr-pin{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;width:28px;height:28px;border-radius:50%;
   display:grid;place-items:center;padding:0;cursor:pointer;font:700 13px/1 var(--body,system-ui,sans-serif);
@@ -138,10 +145,22 @@ html.vr-placing #vr-panel,html.vr-placing #vr-panel *,html.vr-placing #vr-hint,h
       el("div", { className: "vr-row" }, [addBtn, pinBtn]),
     ]);
     form.style.cssText = "display:grid;gap:6px";
+    // Open on a first visit (no name saved yet), collapsed after that.
+    const help = el("details", { className: "vr-help", open: !store.get(NAME_KEY) }, [
+      el("summary", { textContent: "How to give feedback" }),
+      el("ol", {}, [
+        "Enter your name. It is saved in this browser.",
+        "For the whole page, type a comment and press Add comment.",
+        "For one spot, press Pin on page, then click the exact place.",
+        "Be specific: quote the current wording and write what it should say.",
+        "When a fix is live on the store, the comment is marked addressed and leaves this page. The full list keeps it with both dates.",
+      ].map(t => el("li", { textContent: t }))),
+    ]);
     const panel = el("aside", { id: "vr-panel", hidden: true }, [
       el("div", { className: "vr-head" }, [el("p", { className: "vr-title" }, ["Feedback ", routeLabel]), closeBtn]),
-      el("p", { className: "vr-note", textContent: "Anyone with the staging link can read these comments." }),
-      form, status, list,
+      el("p", { className: "vr-note", textContent: "Everyone with the staging passphrase can read these comments." }),
+      help, form, status, list,
+      el("p", { className: "vr-foot" }, [el("a", { href: "/review/", textContent: "All feedback, including addressed" })]),
     ]);
     panel.setAttribute("aria-label", "Review feedback");
     const layer = el("div", { id: "vr-pins" });
@@ -224,19 +243,21 @@ html.vr-placing #vr-panel,html.vr-placing #vr-panel *,html.vr-placing #vr-hint,h
 
     // ---------- render ----------
     function pinNumbers() {
-      // Oldest pin is 1, so numbers stay put as new comments arrive.
+      // Oldest pin is 1, counting addressed pins too, so numbers stay put as comments
+      // arrive or get addressed, and match the numbers on /review/.
       const pinned = comments.filter(c => typeof c.xPercent === "number")
         .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
       return new Map(pinned.map((c, i) => [c.id, i + 1]));
     }
     function render() {
-      tab.textContent = `Feedback (${comments.length})`;
+      const open = comments.filter(c => !c.addressedAt);
+      tab.textContent = `Feedback (${open.length})`;
       routeLabel.textContent = "· " + pageLabel();
       const nums = pinNumbers();
 
       list.replaceChildren();
-      if (!comments.length) list.append(el("li", { className: "vr-empty", textContent: "No comments on this page yet." }));
-      for (const c of comments) {
+      if (!open.length) list.append(el("li", { className: "vr-empty", textContent: comments.length ? "Every comment on this page has been addressed." : "No comments on this page yet." }));
+      for (const c of open) {
         const li = el("li", {}, [meta(c), el("p", { className: "vr-text", textContent: c.text })]);
         if (nums.has(c.id)) {
           const show = el("button", { type: "button", className: "vr-btn", textContent: `Show pin ${nums.get(c.id)}` });
@@ -247,7 +268,7 @@ html.vr-placing #vr-panel,html.vr-placing #vr-panel *,html.vr-placing #vr-hint,h
       }
 
       layer.querySelectorAll(".vr-pin:not(.vr-draft)").forEach(n => n.remove());
-      for (const c of comments) {
+      for (const c of open) {
         if (!nums.has(c.id)) continue;
         const n = nums.get(c.id);
         const pin = el("button", { type: "button", className: "vr-pin", textContent: String(n) });

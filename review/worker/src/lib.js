@@ -40,3 +40,28 @@ export function parseComment(body, { id, createdAt }) {
 }
 
 export const newestFirst = list => [...list].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+
+// Marking a comment addressed (admin only). date = the day the fix went live on
+// Shopify, "YYYY-MM-DD"; null reopens the comment. Returns { thread, id, date } or { error }.
+const DAY_MS = 86400000;
+export function parseAddressed(body, now = Date.now()) {
+  if (!body || typeof body !== "object") return { error: "Body must be a JSON object" };
+  if (!validThread(body.thread)) return { error: "Invalid thread" };
+  if (typeof body.id !== "string" || !body.id || body.id.length > 64) return { error: "Invalid comment id" };
+  if (body.date === null) return { thread: body.thread, id: body.id, date: null };
+  const m = typeof body.date === "string" && /^(\d{4})-(\d{2})-(\d{2})$/.exec(body.date);
+  const t = m && Date.UTC(+m[1], +m[2] - 1, +m[3]);
+  // Round-trip check rejects 2026-02-31; the window allows any time zone's "today".
+  if (!m || new Date(t).toISOString().slice(0, 10) !== body.date) return { error: "Date must be YYYY-MM-DD" };
+  if (t < Date.UTC(2024, 0, 1) || t > now + DAY_MS) return { error: "Date is out of range" };
+  return { thread: body.thread, id: body.id, date: body.date };
+}
+
+// Compare the Authorization header to the ADMIN_KEY secret without an early exit.
+export function isAdmin(header, key) {
+  if (typeof key !== "string" || key.length < 16) return false;     // unset secret = nobody is admin
+  const given = typeof header === "string" ? header.replace(/^Bearer\s+/i, "") : "";
+  let diff = given.length ^ key.length;
+  for (let i = 0; i < key.length; i++) diff |= (given.charCodeAt(i) || 0) ^ key.charCodeAt(i);
+  return diff === 0;
+}

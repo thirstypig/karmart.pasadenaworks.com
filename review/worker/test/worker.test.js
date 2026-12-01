@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import worker from "../src/index.js";
-import { validThread, parseComment, newestFirst, MAX_TEXT, MAX_NAME, MAX_PER_THREAD } from "../src/lib.js";
+import { validThread, parseComment, parseAddressed, isAdmin, newestFirst, MAX_TEXT, MAX_NAME, MAX_PER_THREAD } from "../src/lib.js";
 
 const ORIGIN = "https://karmart.pasadenaworks.com";
 const LOCAL = "http://localhost:8765";
@@ -11,10 +11,10 @@ const fakeKV = (seed = {}) => {
     list: async () => ({ keys: [...store.keys()].map(name => ({ name })), list_complete: true }) };
 };
 const env = kv => ({ COMMENTS: kv, ALLOWED_ORIGINS: `${ORIGIN},${LOCAL}` });
-const req = (path, { method = "GET", body, origin = ORIGIN } = {}) =>
+const req = (path, { method = "GET", body, origin = ORIGIN, auth } = {}) =>
   new Request("https://karmart-review.example.workers.dev" + path, {
     method,
-    headers: { Origin: origin, "Content-Type": "application/json" },
+    headers: { Origin: origin, "Content-Type": "application/json", ...(auth ? { Authorization: `Bearer ${auth}` } : {}) },
     body: body === undefined ? undefined : typeof body === "string" ? body : JSON.stringify(body),
   });
 
@@ -137,4 +137,59 @@ test("GET /comments/all returns every non-empty valid thread, newest first, and 
   assert.deepEqual(threads.find(t => t.thread === "home:en:home").comments.map(c => `${c.name}:${c.text}`), ["Bo:two", "Ann:one"]);
   assert.equal((await worker.fetch(req("/comments/all", { method: "POST", body: "{}" }), env(kv))).status, 405);
   assert.equal((await worker.fetch(req("/comments/all", { origin: "https://evil.example" }), env(kv))).status, 403);
+});
+
+const KEY = "test-admin-key-0123456789";
+const adminEnv = kv => ({ ...env(kv), ADMIN_KEY: KEY });
+
+test("parseAddressed validates thread, id and a real YYYY-MM-DD date", () => {
+  const now = Date.UTC(2026, 11, 1, 12);
+  const b = { thread: "home:en:home", id: "abc" };
+  assert.deepEqual(parseAddressed({ ...b, date: "2026-12-01" }, now), { ...b, date: "2026-12-01" });
+  assert.deepEqual(parseAddressed({ ...b, date: null }, now), { ...b, date: null });
+  assert.ok(parseAddressed({ ...b, date: "2026-12-02" }, now).date, "tomorrow allowed (time zones)");
+  for (const bad of ["2026-02-31", "2026-13-01", "12/01/2026", "2026-12-1", "", 5, undefined, "2027-01-05", "2019-01-01"])
+    assert.ok(parseAddressed({ ...b, date: bad }, now).error, String(bad));
+  assert.match(parseAddressed({ thread: "secret", id: "a", date: null }).error, /thread/);
+  assert.match(parseAddressed({ thread: "home:en:home", id: "", date: null }).error, /id/);
+});
+
+test("isAdmin needs the exact key, and nobody is admin when the secret is unset", () => {
+  assert.ok(isAdmin(`Bearer ${KEY}`, KEY));
+  assert.ok(!isAdmin(`Bearer ${KEY}x`, KEY));
+  assert.ok(!isAdmin(`Bearer ${KEY.slice(0, -1)}`, KEY));
+  assert.ok(!isAdmin(null, KEY));
+  assert.ok(!isAdmin("Bearer ", undefined));
+  assert.ok(!isAdmin("Bearer short", "short"));
+});
+
+test("addressed: admin stamps and reopens a comment; others get 401; it stays in /comments/all", async () => {
+  const kv = fakeKV();
+  const post = await worker.fetch(req("/comments", { method: "POST", body: { name: "Ann", thread: "home:en:home", text: "fix this" } }), adminEnv(kv));
+  const { comment } = await post.json();
+  const mark = (auth, date = "2026-11-30") => worker.fetch(req("/comments/addressed",
+    { method: "POST", auth, body: { thread: "home:en:home", id: comment.id, date } }), adminEnv(kv));
+  assert.equal((await mark(undefined)).status, 401);
+  assert.equal((await mark("wrong-key-wrong-key-xx")).status, 401);
+  assert.equal((await worker.fetch(req("/comments/addressed", { method: "POST", auth: KEY, body: { thread: "home:en:home", id: comment.id, date: "2026-11-30" } }), env(kv))).status, 401, "no secret = no admin");
+  const ok = await mark(KEY);
+  assert.equal(ok.status, 200);
+  assert.equal((await ok.json()).comment.addressedAt, "2026-11-30");
+  const all = await (await worker.fetch(req("/comments/all"), adminEnv(kv))).json();
+  assert.equal(all.threads[0].comments[0].addressedAt, "2026-11-30");
+  const reopen = await mark(KEY, null);
+  assert.equal((await reopen.json()).comment.addressedAt, undefined);
+  const missing = await worker.fetch(req("/comments/addressed", { method: "POST", auth: KEY, body: { thread: "home:en:home", id: "nope", date: null } }), adminEnv(kv));
+  assert.equal(missing.status, 404);
+  assert.equal((await mark(KEY, "2026-02-31")).status, 400);
+});
+
+test("GET /comments/admin checks the key; preflight allows Authorization", async () => {
+  const kv = fakeKV();
+  assert.equal((await worker.fetch(req("/comments/admin", { auth: KEY }), adminEnv(kv))).status, 200);
+  assert.equal((await worker.fetch(req("/comments/admin", { auth: "nope" }), adminEnv(kv))).status, 401);
+  assert.equal((await worker.fetch(req("/comments/admin", { method: "POST", auth: KEY }), adminEnv(kv))).status, 405);
+  const pre = await worker.fetch(req("/comments/addressed", { method: "OPTIONS" }), adminEnv(kv));
+  assert.equal(pre.status, 204);
+  assert.match(pre.headers.get("Access-Control-Allow-Headers"), /Authorization/);
 });
