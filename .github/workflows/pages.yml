@@ -1,8 +1,11 @@
 name: Deploy staging to GitHub Pages
 on:
   push: { branches: [main] }
+  # Daily re-sync with the live store (13:00 UTC = 5 AM Pacific standard time).
+  schedule: [{ cron: "0 13 * * *" }]
+  # "Run workflow" in the Actions tab = re-sync from karmart.shop now.
   workflow_dispatch:
-permissions: { contents: read, pages: write, id-token: write }
+permissions: { contents: write, pages: write, id-token: write }
 concurrency: { group: pages, cancel-in-progress: true }
 jobs:
   deploy:
@@ -10,10 +13,25 @@ jobs:
     environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
     steps:
       - uses: actions/checkout@v4
+      # Push = deploy site/ exactly as committed. Schedule / manual run = rebuild from live first.
+      - name: Rebuild from live karmart.shop
+        if: github.event_name != 'push'
+        run: python3 build.py --refresh
       - name: Test (review module boundary, thread keys, Worker)
         run: |
           python3 -m unittest discover -s review/tests -t .
           node --test review/tests/*.mjs review/worker/test/*.js
+      # Commit the rebuilt site/ so the repo matches what's deployed. Pushes made with
+      # GITHUB_TOKEN don't trigger workflows, so this can't loop.
+      - name: Commit refreshed site/
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site
+          if git diff --cached --quiet; then echo "Live store unchanged; nothing to commit."; exit 0; fi
+          git commit -m "Re-sync staging with live karmart.shop ($(date -u +%F))"
+          git push
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }

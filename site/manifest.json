@@ -2,366 +2,366 @@
  {
   "path": "/",
   "file": "index.html",
-  "thread": "home:en:home"
+  "title": "KARMART"
  },
  {
   "path": "/collections",
   "file": "collections/index.html",
-  "thread": "c-list:en:home"
+  "title": "Collections \u2013 KARMART"
  },
  {
   "path": "/pages/contact",
   "file": "pages/contact.html",
-  "thread": "contact:en:home"
+  "title": "Contact \u2013 KARMART"
  },
  {
   "path": "/policies/privacy-policy",
   "file": "policies/privacy-policy.html",
-  "thread": "privacy-policy:en:home"
+  "title": "Privacy policy \u2013 KARMART"
  },
  {
   "path": "/products/baby-bright-almond-avocado-shower-scrub-350ml-salt-body-scrub-wash",
   "file": "products/baby-bright-almond-avocado-shower-scrub-350ml-salt-body-scrub-wash.html",
-  "thread": "p-5612123363:en:home"
+  "title": "BABY BRIGHT Almond Avocado Shower Scrub 350ml | Body Scrub \u2013 KARMART"
  },
  {
   "path": "/products/baby-bright-yuzu-lemon-sun-lotion-spf30-pa-160ml-lightweight-body-sunscreen",
   "file": "products/baby-bright-yuzu-lemon-sun-lotion-spf30-pa-160ml-lightweight-body-sunscreen.html",
-  "thread": "p-5612385507:en:home"
+  "title": "BABY BRIGHT Yuzu Lemon Sun Lotion SPF30 | Body Sunscreen \u2013 KARMART"
  },
  {
   "path": "/products/browit-glam-gala-10-color-eyeshadow-palette-matte-shimmer-glitter",
   "file": "products/browit-glam-gala-10-color-eyeshadow-palette-matte-shimmer-glitter.html",
-  "thread": "p-5609632995:en:home"
+  "title": "BROWIT Glam Gala 10-Color Eyeshadow Palette \u2013 KARMART"
  },
  {
   "path": "/products/baby-bright-mousse-brow-powder-pencil-twist-up-powder-brow-with-spoolie",
   "file": "products/baby-bright-mousse-brow-powder-pencil-twist-up-powder-brow-with-spoolie.html",
-  "thread": "p-5610550499:en:home"
+  "title": "BABY BRIGHT Mousse Brow Powder Pencil | Twist-Up Brow \u2013 KARMART"
  },
  {
   "path": "/products/baby-bright-body-cleanser-450ml-scented-shower-gel",
   "file": "products/baby-bright-body-cleanser-450ml-scented-shower-gel.html",
-  "thread": "p-5610878179:en:home"
+  "title": "BABY BRIGHT Body Cleanser 450ml | Scented Shower Gel \u2013 KARMART"
  },
  {
   "path": "/products/baby-bright-grape-raspberry-body-lotion-450ml-lightweight-body-moisturizer",
   "file": "products/baby-bright-grape-raspberry-body-lotion-450ml-lightweight-body-moisturizer.html",
-  "thread": "p-5611140323:en:home"
+  "title": "BABY BRIGHT Grape Raspberry Body Lotion 450ml \u2013 KARMART"
  },
  {
   "path": "/products/baby-bright-anti-acne-dragon-blood-cleansing-foam-120g-oil-control-face-wash",
   "file": "products/baby-bright-anti-acne-dragon-blood-cleansing-foam-120g-oil-control-face-wash.html",
-  "thread": "p-5612877027:en:home"
+  "title": "BABY BRIGHT Dragon Blood Cleansing Foam 120g | Face Wash \u2013 KARMART"
  },
  {
   "path": "/products/cathy-doll-x-maeng-ink-lip-gloss-high-shine-pigmented-gloss",
   "file": "products/cathy-doll-x-maeng-ink-lip-gloss-high-shine-pigmented-gloss.html",
-  "thread": "p-5680280803:en:home"
+  "title": "CATHY DOLL x MAENG Ink Lip Gloss | High-Shine Gloss \u2013 KARMART"
  },
  {
   "path": "/products/baby-bright-roll-on-serum-50ml-underarm-deodorant-serum",
   "file": "products/baby-bright-roll-on-serum-50ml-underarm-deodorant-serum.html",
-  "thread": "p-5613368547:en:home"
+  "title": "BABY BRIGHT Roll-On Serum 50ml | Underarm Deodorant \u2013 KARMART"
  },
  {
   "path": "/products/cathy-doll-moonlit-gloss-shimmer-lip-gloss",
   "file": "products/cathy-doll-moonlit-gloss-shimmer-lip-gloss.html",
-  "thread": "p-5614023907:en:home"
+  "title": "CATHY DOLL Moonlit Gloss | Shimmer Lip Gloss \u2013 KARMART"
  },
  {
   "path": "/products/cathy-doll-cc-body-sun-primer-spf50-pa-140ml-tone-up-body-sunscreen",
   "file": "products/cathy-doll-cc-body-sun-primer-spf50-pa-140ml-tone-up-body-sunscreen.html",
-  "thread": "p-5614482659:en:home"
+  "title": "CATHY DOLL CC Body Sun Primer SPF50+ | Tone-Up Body SPF \u2013 KARMART"
  },
  {
   "path": "/products/cathy-doll-eye-baby-eye-shimmer-eye-stick-aegyo-sal-liner",
   "file": "products/cathy-doll-eye-baby-eye-shimmer-eye-stick-aegyo-sal-liner.html",
-  "thread": "p-5615006947:en:home"
+  "title": "CATHY DOLL Eye Baby Eye | Shimmer Stick & Aegyo-Sal Liner \u2013 KARMART"
  },
  {
   "path": "/products/cathy-doll-cheers-around-trio-eye-palette-matte-shimmer-glitter",
   "file": "products/cathy-doll-cheers-around-trio-eye-palette-matte-shimmer-glitter.html",
-  "thread": "p-5615498467:en:home"
+  "title": "CATHY DOLL Cheers Around Trio Eye Palette \u2013 KARMART"
  },
  {
   "path": "/products/cathy-doll-born-to-blink-lip-click-glimmering-tinted-lip-balm",
   "file": "products/cathy-doll-born-to-blink-lip-click-glimmering-tinted-lip-balm.html",
-  "thread": "p-5615924451:en:home"
+  "title": "CATHY DOLL Born to Blink Lip Click | Tinted Lip Balm \u2013 KARMART"
  },
  {
   "path": "/products/cathy-doll-x-maeng-fix-fill-setting-spray-50ml-long-wear-makeup-setting-mist",
   "file": "products/cathy-doll-x-maeng-fix-fill-setting-spray-50ml-long-wear-makeup-setting-mist.html",
-  "thread": "p-5678904547:en:home"
+  "title": "CATHY DOLL x MAENG Fix & Fill Setting Spray 50ml \u2013 KARMART"
  },
  {
   "path": "/products/cathy-doll-x-maeng-curvy-metal-mascara-curl-volume-12h-wear",
   "file": "products/cathy-doll-x-maeng-curvy-metal-mascara-curl-volume-12h-wear.html",
-  "thread": "p-5680084195:en:home"
+  "title": "CATHY DOLL x MAENG Curvy Metal Mascara | Curl & Volume \u2013 KARMART"
  },
  {
   "path": "/products/cathy-doll-x-maeng-smooth-blur-lip-liner-creamy-blurring-lip-pencil",
   "file": "products/cathy-doll-x-maeng-smooth-blur-lip-liner-creamy-blurring-lip-pencil.html",
-  "thread": "p-5680215267:en:home"
+  "title": "CATHY DOLL x MAENG Smooth Blur Lip Liner \u2013 KARMART"
  },
  {
   "path": "/products/cathy-doll-x-maeng-whip-matte-lip-mousse-soft-matte-lip-color",
   "file": "products/cathy-doll-x-maeng-whip-matte-lip-mousse-soft-matte-lip-color.html",
-  "thread": "p-5680379107:en:home"
+  "title": "CATHY DOLL x MAENG Whip Matte Lip | Soft-Matte Lip Color \u2013 KARMART"
  },
  {
   "path": "/products/cathy-doll-acne-oil-control-v-line-hydrogel-mask",
   "file": "products/cathy-doll-acne-oil-control-v-line-hydrogel-mask.html",
-  "thread": "p-0215630051:en:home"
+  "title": "CATHY DOLL V-Line Hydrogel Mask | Oil Control Care \u2013 KARMART"
  },
  {
   "path": "/products/cathy-doll-not-too-much-matte-lip",
   "file": "products/cathy-doll-not-too-much-matte-lip.html",
-  "thread": "p-0206258403:en:home"
+  "title": "CATHY DOLL Not Too Much Matte Lip | Soft Matte Lipstick \u2013 KARMART"
  },
  {
   "path": "/products/cathy-doll-sunday-lip-oil-spf50-pa",
   "file": "products/cathy-doll-sunday-lip-oil-spf50-pa.html",
-  "thread": "p-0198066403:en:home"
+  "title": "CATHY DOLL Sunday Lip Oil SPF50+ PA++++ | Glossy Lip SPF \u2013 KARMART"
  },
  {
   "path": "/products/cathy-doll-vit-c-plumping-lip-oil",
   "file": "products/cathy-doll-vit-c-plumping-lip-oil.html",
-  "thread": "p-0171786467:en:home"
+  "title": "CATHY DOLL Vit C Plumping Lip Oil | Glossy Hydration \u2013 KARMART"
  },
  {
   "path": "/products/cathy-doll-filler-lip-booster",
   "file": "products/cathy-doll-filler-lip-booster.html",
-  "thread": "p-0159957219:en:home"
+  "title": "CATHY DOLL Filler Lip Booster | Glossy Plump-Look Lip Care \u2013 KARMART"
  },
  {
   "path": "/products/cathy-doll-big-bear-jelly-balm",
   "file": "products/cathy-doll-big-bear-jelly-balm.html",
-  "thread": "p-0146850019:en:home"
+  "title": "CATHY DOLL Big Bear Jelly Balm | Dewy Lip & Cheek Balm \u2013 KARMART"
  },
  {
   "path": "/products/cathy-doll-shiny-bear-lip-moist",
   "file": "products/cathy-doll-shiny-bear-lip-moist.html",
-  "thread": "p-0131317987:en:home"
+  "title": "CATHY DOLL Shiny Bear Lip Moist | Glossy Jelly Lip Balm \u2013 KARMART"
  },
  {
   "path": "/products/cathy-doll-sundrop-melablush-spf-50-pa-liquid-sunscreen-blush",
   "file": "products/cathy-doll-sundrop-melablush-spf-50-pa-liquid-sunscreen-blush.html",
-  "thread": "p-8333599971:en:home"
+  "title": "CATHY DOLL Sundrop Melablush SPF50+ | Liquid Blush \u2013 KARMART"
  },
  {
   "path": "/products/cathy-doll-x-alie-blackcobra-arch-lash-curler-mascara-black-8g-2-in-1-lash-curler-mascara-curled-all-day-water-resistant-no-smudge",
   "file": "products/cathy-doll-x-alie-blackcobra-arch-lash-curler-mascara-black-8g-2-in-1-lash-curler-mascara-curled-all-day-water-resistant-no-smudge.html",
-  "thread": "p-8290968803:en:home"
+  "title": "CATHY DOLL x ALIE Arch Lash Curler Mascara | Black \u2013 KARMART"
  },
  {
   "path": "/products/cathy-doll-maximal-eyeliner-0-7ml-long-lasting-waterproof-ultra-fine-tip",
   "file": "products/cathy-doll-maximal-eyeliner-0-7ml-long-lasting-waterproof-ultra-fine-tip.html",
-  "thread": "p-7279944931:en:home"
+  "title": "CATHY DOLL Maximal Eyeliner | Waterproof Fine Tip \u2013 KARMART"
  },
  {
   "path": "/products/cathy-doll-cc-cream-spf-50-pa-speed-white-50ml-brightening-tone-up-oil-free-sun-protection",
   "file": "products/cathy-doll-cc-cream-spf-50-pa-speed-white-50ml-brightening-tone-up-oil-free-sun-protection.html",
-  "thread": "p-7237772515:en:home"
+  "title": "CATHY DOLL CC Cream SPF50+ PA++++ | Tone-Up CC Cream \u2013 KARMART"
  },
  {
   "path": "/products/cathy-doll-invisiblur-sun-matte-spf-50-pa-vegan-matte-sunscreen-oil-control-pore-blurring-no-white-cast",
   "file": "products/cathy-doll-invisiblur-sun-matte-spf-50-pa-vegan-matte-sunscreen-oil-control-pore-blurring-no-white-cast.html",
-  "thread": "p-7187211491:en:home"
+  "title": "CATHY DOLL Invisiblur Sun Matte SPF50+ | Matte Sunscreen \u2013 KARMART"
  },
  {
   "path": "/products/cathy-doll-hydrofill-sun-serum-spf50-pa",
   "file": "products/cathy-doll-hydrofill-sun-serum-spf50-pa.html",
-  "thread": "p-7139697891:en:home"
+  "title": "CATHY DOLL Hydrofill Sun Serum SPF50+ PA++++ \u2013 KARMART"
  },
  {
   "path": "/products/cathy-doll-ultra-light-sun-fluid-spf50-pa",
   "file": "products/cathy-doll-ultra-light-sun-fluid-spf50-pa.html",
-  "thread": "p-7090054371:en:home"
+  "title": "CATHY DOLL Ultra Light Sun Fluid SPF50+ PA++++ \u2013 KARMART"
  },
  {
   "path": "/products/cathy-doll-ultra-light-sun-mist-spf50-pa-40ml",
   "file": "products/cathy-doll-ultra-light-sun-mist-spf50-pa-40ml.html",
-  "thread": "p-7031694563:en:home"
+  "title": "CATHY DOLL Ultra Light Sun Mist SPF50+ | Sunscreen Spray \u2013 KARMART"
  },
  {
   "path": "/products/cathy-doll-cc-glow-sun-primer-spf-50-pa-2-niacinamide-vitamin-c-brightening-tone-up-pore-blurring-hydrating-sunscreen-primer",
   "file": "products/cathy-doll-cc-glow-sun-primer-spf-50-pa-2-niacinamide-vitamin-c-brightening-tone-up-pore-blurring-hydrating-sunscreen-primer.html",
-  "thread": "p-6766798051:en:home"
+  "title": "CATHY DOLL CC Glow Sun Primer SPF50+ | Tone-Up Primer \u2013 KARMART"
  },
  {
   "path": "/products/baby-bright-rejulight-skin-boosting-serum-0-7-pdrn-7ml-glass-skin-hydration-with-niacinamide-centella-ceramide-brightening-plumping-anti-wrinkle-serum",
   "file": "products/baby-bright-rejulight-skin-boosting-serum-0-7-pdrn-7ml-glass-skin-hydration-with-niacinamide-centella-ceramide-brightening-plumping-anti-wrinkle-serum.html",
-  "thread": "p-6699263203:en:home"
+  "title": "BABY BRIGHT Rejulight Skin Boosting Serum | Glass Glow \u2013 KARMART"
  },
  {
   "path": "/products/baby-bright-rejulight-ampoule-eye-mask-1-pair-2pcs-salmon-dna-pdrn-niacinamide-grape-seed-snail-mucin-hydrating-anti-wrinkle-plumping-eye-care",
   "file": "products/baby-bright-rejulight-ampoule-eye-mask-1-pair-2pcs-salmon-dna-pdrn-niacinamide-grape-seed-snail-mucin-hydrating-anti-wrinkle-plumping-eye-care.html",
-  "thread": "p-6668395747:en:home"
+  "title": "BABY BRIGHT Rejulight Ampoule Eye Mask | Hydrating Care \u2013 KARMART"
  },
  {
   "path": "/products/baby-bright-fill-lagen-hydrogel-mask-vita-drip-20g-x-6-niacinamide-vitamin-a-b5-c-e-hydrogel-sheet-mask",
   "file": "products/baby-bright-fill-lagen-hydrogel-mask-vita-drip-20g-x-6-niacinamide-vitamin-a-b5-c-e-hydrogel-sheet-mask.html",
-  "thread": "p-6629958883:en:home"
+  "title": "BABY BRIGHT Fill-Lagen Hydrogel Mask | Hydration & Radiance \u2013 KARMART"
  },
  {
   "path": "/products/baby-bright-fill-lagen-hydrogel-mask-rejulight",
   "file": "products/baby-bright-fill-lagen-hydrogel-mask-rejulight.html",
-  "thread": "p-6594700515:en:home"
+  "title": "BABY BRIGHT Fill-Lagen Hydrogel Mask | Hydration & Glow \u2013 KARMART"
  },
  {
   "path": "/products/baby-bright-fill-lagen-hydrogel-mask-sculptight-20g-x-6-firming-tightening-anti-wrinkle-hydrogel-sheet-mask",
   "file": "products/baby-bright-fill-lagen-hydrogel-mask-sculptight-20g-x-6-firming-tightening-anti-wrinkle-hydrogel-sheet-mask.html",
-  "thread": "p-6579102947:en:home"
+  "title": "BABY BRIGHT Fill-Lagen Hydrogel Mask | Sculpting & Hydration \u2013 KARMART"
  },
  {
   "path": "/products/baby-bright-rejulight-eye-roller-serum-7ml-brightening-under-eye-serum-with-salmon-dna-pdrn-peptide-complex-cooling-metal-roller",
   "file": "products/baby-bright-rejulight-eye-roller-serum-7ml-brightening-under-eye-serum-with-salmon-dna-pdrn-peptide-complex-cooling-metal-roller.html",
-  "thread": "p-6186509539:en:home"
+  "title": "BABY BRIGHT Rejulight Eye Roller Serum | Under-Eye Care \u2013 KARMART"
  },
  {
   "path": "/products/baby-bright-dark-spot-roller-serum-lemon-vit-c-15ml-exfoliating-brightening-dark-spot-correction",
   "file": "products/baby-bright-dark-spot-roller-serum-lemon-vit-c-15ml-exfoliating-brightening-dark-spot-correction.html",
-  "thread": "p-6171927779:en:home"
+  "title": "BABY BRIGHT Dark Spot Roller Serum | Lemon & Vitamin C \u2013 KARMART"
  },
  {
   "path": "/products/baby-bright-eye-roller-serum-with-aloe-vera-collagen-15ml-cooling-metal-roller-de-puffing-firming-hydrating-under-eye-serum",
   "file": "products/baby-bright-eye-roller-serum-with-aloe-vera-collagen-15ml-cooling-metal-roller-de-puffing-firming-hydrating-under-eye-serum.html",
-  "thread": "p-6091515107:en:home"
+  "title": "BABY BRIGHT Eye Roller Serum | Cooling & Hydrating \u2013 KARMART"
  },
  {
   "path": "/products/baby-bright-eyeshadow-palette-6-colors-matte-shimmer-glitter-finishes-high-pigment-long-wear",
   "file": "products/baby-bright-eyeshadow-palette-6-colors-matte-shimmer-glitter-finishes-high-pigment-long-wear.html",
-  "thread": "p-6066250979:en:home"
+  "title": "BABY BRIGHT 6-Color Eyeshadow Palette | Matte & Shimmer \u2013 KARMART"
  },
  {
   "path": "/products/baby-bright-exowhite-cushion-blend-multi-use-cushion-tint-with-milk-exosome-niacinamide-hyaluronic-acid-4ml",
   "file": "products/baby-bright-exowhite-cushion-blend-multi-use-cushion-tint-with-milk-exosome-niacinamide-hyaluronic-acid-4ml.html",
-  "thread": "p-6056715491:en:home"
+  "title": "BABY BRIGHT Exowhite Cushion Blend | Multi-Use Cushion Tint \u2013 KARMART"
  },
  {
   "path": "/products/baby-bright-plump-rejulight-jelly-tint-glossy-plumping-hydrating-multi-use",
   "file": "products/baby-bright-plump-rejulight-jelly-tint-glossy-plumping-hydrating-multi-use.html",
-  "thread": "p-5988656355:en:home"
+  "title": "BABY BRIGHT Plump Rejulight Jelly Tint | Glossy Lip Tint \u2013 KARMART"
  },
  {
   "path": "/products/baby-bright-rejulight-jelly-tint-3g-plumping-glossy-tint-with-salmon-dna-hydration-collagen-boost",
   "file": "products/baby-bright-rejulight-jelly-tint-3g-plumping-glossy-tint-with-salmon-dna-hydration-collagen-boost.html",
-  "thread": "p-5979350243:en:home"
+  "title": "BABY BRIGHT Rejulight Jelly Tint | Glossy Lip Tint \u2013 KARMART"
  },
  {
   "path": "/products/baby-bright-rejulight-bright-glow-primer-foundation-spf-50-pa-30g-4-in-1-blurring-hydrating-uv-protection",
   "file": "products/baby-bright-rejulight-bright-glow-primer-foundation-spf-50-pa-30g-4-in-1-blurring-hydrating-uv-protection.html",
-  "thread": "p-5937538275:en:home"
+  "title": "BABY BRIGHT Rejulight Bright & Glow Primer SPF50+ \u2013 KARMART"
  },
  {
   "path": "/products/baby-bright-rejulight-bright-glow-powder-pact-spf-50-pa-2-in-1-foundation-highlighter-matte-glow",
   "file": "products/baby-bright-rejulight-bright-glow-powder-pact-spf-50-pa-2-in-1-foundation-highlighter-matte-glow.html",
-  "thread": "p-5897102563:en:home"
+  "title": "BABY BRIGHT Rejulight Bright & Glow Powder Pact SPF50+ \u2013 KARMART"
  },
  {
   "path": "/products/baby-bright-rejulight-sun-glow-spf-50-pa-lightweight-serum-sunscreen-with-pdrn-vitamin-c-niacinamide",
   "file": "products/baby-bright-rejulight-sun-glow-spf-50-pa-lightweight-serum-sunscreen-with-pdrn-vitamin-c-niacinamide.html",
-  "thread": "p-5866530019:en:home"
+  "title": "BABY BRIGHT Rejulight Sun Glow SPF50+ PA++++ \u2013 KARMART"
  },
  {
   "path": "/products/baby-bright-melabright-matte-sun-stick-spf-50-pa-33g-oil-free-matte-finish-pore-blurring-long-lasting",
   "file": "products/baby-bright-melabright-matte-sun-stick-spf-50-pa-33g-oil-free-matte-finish-pore-blurring-long-lasting.html",
-  "thread": "p-5833139427:en:home"
+  "title": "BABY BRIGHT Melabright Matte Sun Stick SPF50+ PA++++ \u2013 KARMART"
  },
  {
   "path": "/products/browit-ultra-fine-duo-eyebrow-pencil-mascara-dark-brown-2-in-1-precision-nourishment",
   "file": "products/browit-ultra-fine-duo-eyebrow-pencil-mascara-dark-brown-2-in-1-precision-nourishment.html",
-  "thread": "p-5762655459:en:home"
+  "title": "BROWIT Ultra Fine Duo Eyebrow Pencil & Mascara | Dark Brown \u2013 KARMART"
  },
  {
   "path": "/products/browit-pro-slim-brow-pencil-wood-brown-ultra-soft-long-wear",
   "file": "products/browit-pro-slim-brow-pencil-wood-brown-ultra-soft-long-wear.html",
-  "thread": "p-5735261411:en:home"
+  "title": "BROWIT Pro Slim Brow Pencil | Long-Wear Wood Brown \u2013 KARMART"
  },
  {
   "path": "/products/browit-duo-brow-eyeliner-just-coffee-dual-ended-24h-waterproof",
   "file": "products/browit-duo-brow-eyeliner-just-coffee-dual-ended-24h-waterproof.html",
-  "thread": "p-5680866531:en:home"
+  "title": "BROWIT Duo Brow & Eyeliner | 24H Waterproof Just Coffee \u2013 KARMART"
  },
  {
   "path": "/products/browit-professional-duo-mascara-sexy-black-24h-waterproof-lengthening-curling",
   "file": "products/browit-professional-duo-mascara-sexy-black-24h-waterproof-lengthening-curling.html",
-  "thread": "p-5662287075:en:home"
+  "title": "BROWIT Professional Duo Mascara | 24H Waterproof Sexy Black \u2013 KARMART"
  },
  {
   "path": "/collections/all",
   "file": "collections/all.html",
-  "thread": "c-all:en:home"
+  "title": "Products \u2013 KARMART"
  },
  {
   "path": "/collections/all?page=2",
   "file": "collections/all-page-2.html",
-  "thread": "c-all-p2:en:home"
+  "title": "Products \u2013 Page 2 \u2013 KARMART"
  },
  {
   "path": "/collections/all?page=3",
   "file": "collections/all-page-3.html",
-  "thread": "c-all-p3:en:home"
+  "title": "Products \u2013 Page 3 \u2013 KARMART"
  },
  {
   "path": "/collections/babybright",
   "file": "collections/babybright.html",
-  "thread": "c-babybright:en:home"
+  "title": "Baby Bright | Thai Lip Tints, Skincare & Body Care \u2013 KARMART"
  },
  {
   "path": "/collections/babybright?page=2",
   "file": "collections/babybright-page-2.html",
-  "thread": "c-babybright-p2:en:home"
+  "title": "Baby Bright | Thai Lip Tints, Skincare & Body Care \u2013 Page 2 \u2013 KARMART"
  },
  {
   "path": "/collections/body-care",
   "file": "collections/body-care.html",
-  "thread": "c-body-care:en:home"
+  "title": "Body Care | Body Scrub, Lotion, Body Wash & Body SPF \u2013 KARMART"
  },
  {
   "path": "/collections/browit",
   "file": "collections/browit.html",
-  "thread": "c-browit:en:home"
+  "title": "Browit | Brow Pencils, Mascara & Eyeshadow \u2013 KARMART"
  },
  {
   "path": "/collections/cathydoll",
   "file": "collections/cathydoll.html",
-  "thread": "c-cathydoll:en:home"
+  "title": "Cathy Doll | Sunscreen, Lip Oils & Cathy Doll x MAENG \u2013 KARMART"
  },
  {
   "path": "/collections/cathydoll?page=2",
   "file": "collections/cathydoll-page-2.html",
-  "thread": "c-cathydoll-p2:en:home"
+  "title": "Cathy Doll | Sunscreen, Lip Oils & Cathy Doll x MAENG \u2013 Page 2 \u2013 KARMART"
  },
  {
   "path": "/collections/eye-makeup",
   "file": "collections/eye-makeup.html",
-  "thread": "c-eye-makeup:en:home"
+  "title": "Eye Makeup | Brow, Eyeliner, Mascara & Palettes \u2013 KARMART"
  },
  {
   "path": "/collections/face-makeup",
   "file": "collections/face-makeup.html",
-  "thread": "c-face-makeup:en:home"
+  "title": "Face Makeup | Primer, CC Cream, Blush & Setting Spray \u2013 KARMART"
  },
  {
   "path": "/collections/lip",
   "file": "collections/lip.html",
-  "thread": "c-lip:en:home"
+  "title": "Lip | Jelly Tints, Lip Oils, Gloss & Matte Lip \u2013 KARMART"
  },
  {
   "path": "/collections/lip-spf",
   "file": "collections/lip-spf.html",
-  "thread": "c-lip-spf:en:home"
+  "title": "Lip SPF \u2013 KARMART"
  },
  {
   "path": "/collections/skincare",
   "file": "collections/skincare.html",
-  "thread": "c-skincare:en:home"
+  "title": "Skincare | Hydrogel Masks, Serums & Cleansers \u2013 KARMART"
  },
  {
   "path": "/collections/sunscreen",
   "file": "collections/sunscreen.html",
-  "thread": "c-sunscreen:en:home"
+  "title": "Sunscreen | SPF50+ Fluids, Mists & Sticks from Thailand \u2013 KARMART"
  }
 ]

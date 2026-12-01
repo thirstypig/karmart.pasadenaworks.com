@@ -1,7 +1,8 @@
 // Review comments for the KARMART staging copy (https://karmart.pasadenaworks.com).
 //
 //   GET  /comments?thread=home:en:home   → { comments: [...] } newest first
-//   POST /comments {thread, text, xPercent?, yPercent?} → { comment }
+//   GET  /comments/all                 → { threads: [{ thread, comments }] } every page with comments
+//   POST /comments {thread, name, text, xPercent?, yPercent?} → { comment }
 //
 // KV key = thread id, value = JSON array of comments. The thread regex is the
 // only thing standing between a request and the rest of the namespace, so keep
@@ -33,6 +34,20 @@ async function readList(env, thread) {
   try { const list = JSON.parse(raw); return Array.isArray(list) ? list : []; } catch { return []; }
 }
 
+// Every thread key in the namespace (only valid thread keys; anything else is ignored).
+// KV list is eventually consistent: a brand-new thread can take ~60 s to appear here.
+async function readAll(env) {
+  const names = [];
+  let cursor;
+  do {
+    const page = await env.COMMENTS.list({ cursor });
+    for (const k of page.keys) if (validThread(k.name)) names.push(k.name);
+    cursor = page.list_complete ? undefined : page.cursor;
+  } while (cursor);
+  const threads = await Promise.all(names.map(async thread => ({ thread, comments: newestFirst(await readList(env, thread)) })));
+  return threads.filter(t => t.comments.length);
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -40,6 +55,11 @@ export default {
     // Browsers from any other origin get no CORS headers and are refused outright.
     // (This stops other sites, not curl: the endpoint is open by design.)
     if (!corsHeaders) return json({ error: "Origin not allowed" }, 403);
+    if (url.pathname === "/comments/all") {
+      if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders });
+      if (request.method !== "GET") return json({ error: "Method not allowed" }, 405, { ...corsHeaders, Allow: "GET, OPTIONS" });
+      return json({ threads: await readAll(env) }, 200, corsHeaders);
+    }
     if (url.pathname !== "/comments") return json({ error: "Not found" }, 404, corsHeaders);
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders });
 

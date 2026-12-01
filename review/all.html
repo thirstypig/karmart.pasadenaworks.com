@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>All feedback · KARMART staging</title>
+<style>
+  :root { --ink:#1b1b1f; --muted:#5b5b66; --line:#e3e3ea; --bg:#fafafb; --card:#fff; --note:#ffd84d; --note-ink:#1d1600; --link:#1b39ad; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink:#ececf1; --muted:#a3a3b0; --line:#34343d; --bg:#141418; --card:#1d1d23; --link:#9db0ff; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:var(--note); color:var(--note-ink); padding:18px 20px; }
+  header h1 { margin:0; font-size:20px; }
+  header p { margin:4px 0 0; font-size:14px; }
+  main { max-width:860px; margin:0 auto; padding:20px; display:grid; gap:16px; }
+  .bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }
+  .bar input { font:inherit; padding:8px 12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--ink); min-width:min(320px,100%); }
+  .count { color:var(--muted); font-size:14px; margin:0; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+  section h2 { margin:0; font-size:16px; }
+  section h2 a { color:var(--link); text-decoration:none; }
+  section h2 a:hover { text-decoration:underline; }
+  .path { color:var(--muted); font-size:12px; margin:2px 0 10px; overflow-wrap:anywhere; }
+  ol { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
+  li { border-top:1px solid var(--line); padding-top:10px; }
+  .meta { color:var(--muted); font-size:13px; }
+  .meta b { color:var(--ink); }
+  .pin { display:inline-block; margin-left:6px; padding:0 7px; border-radius:999px; background:var(--note); color:var(--note-ink); font-size:12px; font-weight:600; }
+  .text { margin:4px 0 0; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .status { color:var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>All feedback</h1>
+  <p>Every comment on the KARMART staging copy, newest activity first. Open a page to see its pins in place.</p>
+</header>
+<main>
+  <div class="bar">
+    <p class="count" id="count" role="status">Loading…</p>
+    <input id="filter" type="search" placeholder="Filter by name, page or text" aria-label="Filter comments">
+  </div>
+  <div id="list"></div>
+</main>
+<script>
+window.KARMART_REVIEW_ALL = __CONFIG__;
+(function () {
+  // Comments are untrusted input: rendered with textContent only.
+  const cfg = window.KARMART_REVIEW_ALL;
+  const list = document.getElementById("list"), count = document.getElementById("count"), filter = document.getElementById("filter");
+  const el = (tag, props = {}, kids = []) => { const n = Object.assign(document.createElement(tag), props); kids.forEach(k => n.append(k)); return n; };
+  const fmt = iso => { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }); };
+  let threads = [];
+
+  function render() {
+    const q = filter.value.trim().toLowerCase();
+    list.replaceChildren();
+    let shownPages = 0, shownComments = 0;
+    for (const t of threads) {
+      const page = cfg.pages[t.thread] || { url: null, title: t.thread, path: t.thread };
+      const pageHit = !q || (page.title + " " + page.path).toLowerCase().includes(q);
+      const comments = t.comments.filter(c => pageHit || (c.name + " " + c.text).toLowerCase().includes(q));
+      if (!comments.length) continue;
+      shownPages++; shownComments += comments.length;
+      const title = page.url ? el("a", { href: page.url + "?feedback", textContent: page.title }) : document.createTextNode(page.title);
+      const ol = el("ol");
+      const pins = t.comments.filter(c => typeof c.xPercent === "number").sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+      for (const c of comments) {
+        const meta = el("div", { className: "meta" }, [el("b", { textContent: c.name || "Anonymous" }), " · " + fmt(c.createdAt)]);
+        const n = pins.indexOf(c);
+        if (n >= 0) meta.append(el("span", { className: "pin", textContent: `Pin ${n + 1}` }));
+        ol.append(el("li", {}, [meta, el("p", { className: "text", textContent: c.text })]));
+      }
+      list.append(el("section", {}, [el("h2", {}, [title]), el("p", { className: "path", textContent: page.path }), ol]));
+    }
+    const total = threads.reduce((n, t) => n + t.comments.length, 0);
+    const n = (k, word) => `${k} ${word}${k === 1 ? "" : "s"}`;
+    count.textContent = q
+      ? `${shownComments} of ${n(total, "comment")} match, on ${n(shownPages, "page")}.`
+      : `${n(total, "comment")} on ${n(threads.length, "page")}.`;
+    if (!shownPages && !q) list.append(el("p", { className: "status", textContent: "No comments yet." }));
+  }
+
+  fetch(cfg.api.replace(/\/$/, "") + "/comments/all")
+    .then(r => r.json().then(b => { if (!r.ok) throw new Error(b.error || `Request failed (${r.status})`); return b; }))
+    .then(b => {
+      threads = (b.threads || []).sort((a, b2) => (b2.comments[0]?.createdAt || "").localeCompare(a.comments[0]?.createdAt || ""));
+      render();
+    })
+    .catch(err => { count.textContent = "Couldn't load comments: " + err.message; });
+  filter.addEventListener("input", render);
+})();
+</script>
+</body>
+</html>

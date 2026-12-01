@@ -33,6 +33,7 @@
 
   const cfg = window.KARMART_REVIEW || {};
   const OPEN_KEY = "karmart-review-open";
+  const NAME_KEY = "karmart-review-name";
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); } catch {} },
@@ -57,6 +58,10 @@
 #vr-panel .vr-route{color:var(--vr-muted);font-weight:400}
 #vr-panel .vr-note{margin:0;color:var(--vr-muted);font-size:13px}
 #vr-panel label,.vr-pop label{font-weight:600}
+#vr-panel input,.vr-pop input{font:inherit;width:100%;box-sizing:border-box;padding:7px 10px;
+  border:1px solid var(--vr-line);border-radius:8px;background:var(--bg,#f5f7fc);color:var(--vr-ink)}
+.vr-meta{display:block;color:var(--vr-muted);font-size:12px}
+.vr-meta b{color:var(--vr-ink)}
 #vr-panel textarea,.vr-pop textarea{font:inherit;width:100%;box-sizing:border-box;min-height:84px;padding:8px 10px;resize:vertical;
   border:1px solid var(--vr-line);border-radius:8px;background:var(--bg,#f5f7fc);color:var(--vr-ink)}
 .vr-row{display:flex;gap:8px;flex-wrap:wrap}
@@ -67,7 +72,7 @@
 .vr-status{margin:0;min-height:1.5em;color:var(--vr-muted);font-size:13px}
 .vr-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .vr-list li{padding:10px;border:1px solid var(--vr-line);border-radius:8px;background:var(--bg,#f5f7fc)}
-.vr-list time{display:block;color:var(--vr-muted);font-size:12px}
+.vr-list time{color:var(--vr-muted);font-size:12px}
 .vr-text{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .vr-list .vr-btn{margin-top:6px;padding:3px 8px;font-size:12px}
 .vr-empty{color:var(--vr-muted)}
@@ -93,6 +98,14 @@ html.vr-placing #vr-panel,html.vr-placing #vr-panel *,html.vr-placing #vr-hint,h
     for (const k of kids) n.append(k);
     return n;
   };
+  // Header label: the page title minus Shopify's trailing " – <store>" (en dash only,
+  // so "Body Cleanser 450ml | Scented Shower Gel" stays whole). Mirrors short_title().
+  const pageLabel = () => (document.title || "").replace(/\s+–\s+[^–]+$/, "").trim() || document.title || location.pathname;
+  // "Ann · Dec 1, 2026, 9:40 AM": who and when, for list items and pin popups.
+  const meta = (c, prefix = "") => {
+    const t = el("time", { dateTime: c.createdAt, textContent: fmt(c.createdAt) });
+    return el("span", { className: "vr-meta" }, [prefix, el("b", { textContent: c.name || "Anonymous" }), " · ", t]);
+  };
   const fmt = iso => {
     const d = new Date(iso);
     return isNaN(d) ? "" : d.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
@@ -111,6 +124,7 @@ html.vr-placing #vr-panel,html.vr-placing #vr-panel *,html.vr-placing #vr-hint,h
     const closeBtn = el("button", { type: "button", className: "vr-btn", textContent: "Close" });
     closeBtn.setAttribute("aria-label", "Close feedback");
     const routeLabel = el("span", { className: "vr-route" });
+    const nameInput = el("input", { id: "vr-name", type: "text", maxLength: 60, autocomplete: "name", value: store.get(NAME_KEY) || "" });
     const text = el("textarea", { id: "vr-text", maxLength: 2000 });
     const addBtn = el("button", { type: "submit", className: "vr-btn vr-primary", textContent: "Add comment" });
     const pinBtn = el("button", { type: "button", className: "vr-btn", textContent: "Pin on page" });
@@ -119,6 +133,7 @@ html.vr-placing #vr-panel,html.vr-placing #vr-panel *,html.vr-placing #vr-hint,h
     const list = el("ol", { className: "vr-list" });
     list.setAttribute("aria-label", "Comments on this page, newest first");
     const form = el("form", {}, [
+      el("label", { htmlFor: "vr-name", textContent: "Your name" }), nameInput,
       el("label", { htmlFor: "vr-text", textContent: "Comment on this page" }), text,
       el("div", { className: "vr-row" }, [addBtn, pinBtn]),
     ]);
@@ -160,7 +175,7 @@ html.vr-placing #vr-panel,html.vr-placing #vr-panel *,html.vr-placing #vr-hint,h
       tab.hidden = open;
       tab.setAttribute("aria-expanded", String(open));
       store.set(OPEN_KEY, open ? "1" : "0");
-      if (focus) (open ? text : tab).focus();
+      if (focus) (open ? (nameInput.value.trim() ? text : nameInput) : tab).focus();
     }
     tab.addEventListener("click", () => setOpen(true));
     closeBtn.addEventListener("click", () => setOpen(false));
@@ -190,11 +205,17 @@ html.vr-placing #vr-panel,html.vr-placing #vr-panel *,html.vr-placing #vr-hint,h
       }
       render();
     }
+    // Remembered per browser; changing it in either form updates both.
+    function useName(value) {
+      const name = String(value || "").trim();
+      if (name) { store.set(NAME_KEY, name); nameInput.value = name; }
+      return name;
+    }
     async function post(fields) {
       const body = await api("/comments", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ thread, ...fields }),
+        body: JSON.stringify({ thread, name: store.get(NAME_KEY) || "", ...fields }),
       });
       comments.unshift(body.comment);
       render();
@@ -210,14 +231,13 @@ html.vr-placing #vr-panel,html.vr-placing #vr-panel *,html.vr-placing #vr-hint,h
     }
     function render() {
       tab.textContent = `Feedback (${comments.length})`;
-      routeLabel.textContent = "· " + thread.split(":").slice(1).join(" · ");
+      routeLabel.textContent = "· " + pageLabel();
       const nums = pinNumbers();
 
       list.replaceChildren();
       if (!comments.length) list.append(el("li", { className: "vr-empty", textContent: "No comments on this page yet." }));
       for (const c of comments) {
-        const t = el("time", { dateTime: c.createdAt, textContent: fmt(c.createdAt) });
-        const li = el("li", {}, [t, el("p", { className: "vr-text", textContent: c.text })]);
+        const li = el("li", {}, [meta(c), el("p", { className: "vr-text", textContent: c.text })]);
         if (nums.has(c.id)) {
           const show = el("button", { type: "button", className: "vr-btn", textContent: `Show pin ${nums.get(c.id)}` });
           show.addEventListener("click", () => showPin(c));
@@ -234,7 +254,7 @@ html.vr-placing #vr-panel,html.vr-placing #vr-panel *,html.vr-placing #vr-hint,h
         pin.dataset.id = c.id;
         pin.style.left = c.xPercent + "%";
         pin.style.top = c.yPercent + "%";
-        pin.setAttribute("aria-label", `Pin ${n}: ${c.text.slice(0, 80)}`);
+        pin.setAttribute("aria-label", `Pin ${n} by ${c.name || "Anonymous"}: ${c.text.slice(0, 80)}`);
         pin.addEventListener("click", e => { e.stopPropagation(); openViewer(c, n); });
         layer.append(pin);
       }
@@ -261,7 +281,7 @@ html.vr-placing #vr-panel,html.vr-placing #vr-panel *,html.vr-placing #vr-hint,h
     function openViewer(c, n) {
       const close = el("button", { type: "button", className: "vr-btn", textContent: "Close" });
       const node = el("div", { className: "vr-pop" }, [
-        el("time", { dateTime: c.createdAt, textContent: `Pin ${n} · ${fmt(c.createdAt)}` }),
+        meta(c, `Pin ${n} · `),
         el("p", { className: "vr-text", textContent: c.text }),
         el("div", { className: "vr-row" }, [close]),
       ]);
@@ -283,18 +303,21 @@ html.vr-placing #vr-panel,html.vr-placing #vr-panel *,html.vr-placing #vr-hint,h
       const draft = el("span", { className: "vr-pin vr-draft", textContent: "+" });
       draft.style.left = xPct + "%";
       draft.style.top = yPct + "%";
+      const who = el("input", { id: "vr-pin-name", type: "text", maxLength: 60, autocomplete: "name", value: store.get(NAME_KEY) || "" });
       const area = el("textarea", { id: "vr-pin-text", maxLength: 2000 });
       const save = el("button", { type: "submit", className: "vr-btn vr-primary", textContent: "Save pin" });
       const cancel = el("button", { type: "button", className: "vr-btn", textContent: "Cancel" });
       const msg = el("p", { className: "vr-status" });
       msg.setAttribute("role", "status");
       const node = el("form", { className: "vr-pop" }, [
+        el("label", { htmlFor: "vr-pin-name", textContent: "Your name" }), who,
         el("label", { htmlFor: "vr-pin-text", textContent: "Pin comment" }), area,
         el("div", { className: "vr-row" }, [save, cancel]), msg,
       ]);
       cancel.addEventListener("click", closePop);
       node.addEventListener("submit", async e => {
         e.preventDefault();
+        if (!useName(who.value)) { msg.textContent = "Add your name first."; who.focus(); return; }
         if (!area.value.trim()) { msg.textContent = "Write a comment first."; area.focus(); return; }
         save.disabled = true;
         msg.textContent = "Saving…";
@@ -308,7 +331,7 @@ html.vr-placing #vr-panel,html.vr-placing #vr-panel *,html.vr-placing #vr-hint,h
       });
       placePop(node, xPct, yPct);
       layer.append(draft);
-      area.focus();
+      (who.value ? area : who).focus();
     }
 
     // ---------- placement mode ----------
@@ -349,6 +372,7 @@ html.vr-placing #vr-panel,html.vr-placing #vr-panel *,html.vr-placing #vr-hint,h
     // ---------- sidebar comment ----------
     form.addEventListener("submit", async e => {
       e.preventDefault();
+      if (!useName(nameInput.value)) { status.textContent = "Add your name first."; nameInput.focus(); return; }
       if (!text.value.trim()) { status.textContent = "Write a comment first."; text.focus(); return; }
       addBtn.disabled = true;
       status.textContent = "Saving…";
@@ -374,7 +398,9 @@ html.vr-placing #vr-panel,html.vr-placing #vr-panel *,html.vr-placing #vr-hint,h
     const bar = cfg.note && document.querySelector(cfg.note.target);
     if (bar) bar.append(" " + cfg.note.text);
 
-    setOpen(store.get(OPEN_KEY) === "1", false);
+    // ?feedback (used by the all-comments page) opens the panel on arrival.
+    const wantOpen = new URLSearchParams(location.search).has("feedback");
+    setOpen(wantOpen || store.get(OPEN_KEY) === "1", false);
     load();
   }
 

@@ -35,13 +35,47 @@ class Keys(unittest.TestCase):
         self.assertEqual(review.thread("/collections/all?page=2"), "c-all-p2:en:home")
         self.assertEqual(review.thread("/collections"), "c-list:en:home")
 
-    def test_built_manifest_keys_are_valid_and_unique(self):
-        path = os.path.join(ROOT, "site", "manifest.json")
-        if not os.path.exists(path):
+    def test_built_threads_index_is_valid_unique_and_complete(self):
+        idx_path = os.path.join(ROOT, "site", "review", "threads.json")
+        man_path = os.path.join(ROOT, "site", "manifest.json")
+        if not os.path.exists(idx_path):
             self.skipTest("site/ not built")
-        keys = [m["thread"] for m in json.load(open(path))]
-        self.assertEqual(len(keys), len(set(keys)), "duplicate thread keys")
-        self.assertEqual([k for k in keys if not valid(k)], [])
+        index = json.load(open(idx_path))
+        pages = json.load(open(man_path))
+        self.assertEqual(len(index), len(pages), "every page needs its own thread (duplicate keys?)")
+        self.assertEqual([k for k in index if not valid(k)], [])
+        urls = {v["url"] for v in index.values()}
+        for p in pages:  # each built file is linked from the index, and the file exists
+            self.assertIn(review.page_url(p["file"]), urls, p["file"])
+            self.assertTrue(os.path.exists(os.path.join(ROOT, "site", p["file"])), p["file"])
+
+
+class AllCommentsPage(unittest.TestCase):
+    def test_page_url(self):
+        self.assertEqual(review.page_url("index.html"), "/")
+        self.assertEqual(review.page_url("collections/index.html"), "/collections/")
+        self.assertEqual(review.page_url("products/x.html"), "/products/x")
+        self.assertEqual(review.page_url("collections/all-page-2.html"), "/collections/all-page-2")
+
+    def test_short_title_drops_only_the_store_suffix(self):
+        self.assertEqual(review.short_title("Contact – KARMART"), "Contact")
+        self.assertEqual(review.short_title("Body Cleanser 450ml | Shower Gel – KARMART"), "Body Cleanser 450ml | Shower Gel")
+        self.assertEqual(review.short_title("Anti-Aging Serum – KARMART"), "Anti-Aging Serum")
+        self.assertEqual(review.short_title("KARMART"), "KARMART")
+
+    def test_copy_assets_writes_page_and_escapes_script_breakouts(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as out:
+            pages = [{"path": "/", "file": "index.html", "title": "Home </script><script>alert(1)</script> – KARMART"}]
+            review.copy_assets(out, pages)
+            page = open(os.path.join(out, "review", "index.html"), encoding="utf-8").read()
+            self.assertNotIn("__CONFIG__", page)
+            self.assertNotIn("</script><script>alert", page)
+            cfg = json.loads(re.search(r"window\.KARMART_REVIEW_ALL = (\{.*?\});\n", page).group(1))
+            self.assertEqual(cfg["api"], review.API)
+            self.assertEqual(cfg["pages"]["home:en:home"]["url"], "/")
+            for f in review.ASSETS + ("threads.json",):
+                self.assertTrue(os.path.exists(os.path.join(out, "review", f)), f)
 
 
 class HeadTags(unittest.TestCase):

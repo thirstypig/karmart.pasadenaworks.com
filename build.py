@@ -9,7 +9,7 @@
 Usage: python3 build.py            (writes ./site)
        python3 build.py --refresh  (re-download everything, ignore cache)
 """
-import hashlib, json, os, re, sys, subprocess, time
+import hashlib, html, json, os, re, sys, subprocess, time
 
 import review  # self-contained feature module: see review/__init__.py
 
@@ -23,11 +23,17 @@ def get(path):
     key = os.path.join(CACHE, hashlib.md5(path.encode()).hexdigest())
     if os.path.exists(key) and not REFRESH:
         return open(key, encoding="utf-8").read()
-    r = subprocess.run(["curl", "-sL", "--fail", LIVE + path],
-                       capture_output=True)
-    if r.returncode != 0:
-        raise RuntimeError(f"fetch failed {path}")
-    txt = r.stdout.decode("utf-8", "replace")
+    # Shopify throttles bursts (and CI runners share IPs): retry with backoff before giving up.
+    for wait in (2, 5, 15, 30, None):
+        r = subprocess.run(["curl", "-sL", "--fail", "-w", "\n%{http_code}", LIVE + path], capture_output=True)
+        body, _, code = r.stdout.decode("utf-8", "replace").rpartition("\n")
+        if r.returncode == 0:
+            break
+        if wait is None:
+            raise RuntimeError(f"fetch failed {path} (HTTP {code or '?'}) after retries")
+        print(f"  retry {path}: HTTP {code or '?'}, waiting {wait}s", file=sys.stderr)
+        time.sleep(wait)
+    txt = body
     open(key, "w", encoding="utf-8").write(txt)
     time.sleep(0.4)  # be polite to the live store
     return txt
@@ -97,7 +103,20 @@ document.addEventListener('click',function(e){var l=e.target.closest&&e.target.c
  var h=l.getAttribute('href')||'';if(/^\\/(cart|checkout|account)/.test(h)||/shop\\.app|checkout\\.shopify/.test(h)){e.preventDefault();}},true);
 </script>"""
 
+# Per-request values (request id, session/visitor ids) change on every fetch. Stripping them
+# keeps rebuilds byte-identical when the store hasn't changed, so the daily job only commits real changes.
+STRIP_VOLATILE = [
+    re.compile(r'<script id="__st">.*?</script>', re.S),
+    re.compile(r'<meta name="shopify-[ys]"[^>]*>'),
+    re.compile(r'<meta name="request-id"[^>]*>'),
+    # Shopify analytics beacon; served to some requests and not others.
+    re.compile(r'<script data-source-attribution="shopify\.event_observer\.bootstrap">.*?</script>', re.S),
+]
+
 def transform(doc, path):
+    for rx in STRIP_VOLATILE:  # also eat the line each one sat on, so presence/absence leaves no trace
+        doc = re.sub(r"\n[ \t]*(?:" + rx.pattern + r")[ \t]*(?=\n)", "", doc, flags=rx.flags)
+        doc = rx.sub("", doc)
     doc = STRIP_SCRIPT.sub("", doc)
     doc = STRIP_SRC.sub("", doc)
     doc = STRIP_LINK.sub("", doc)
@@ -119,9 +138,10 @@ for path, rel in pages.items():
     dst = os.path.join(OUT, rel)
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     open(dst, "w", encoding="utf-8").write(doc)
-    manifest.append({"path": path, "file": rel, "thread": review.thread(path, product_ids)})
+    t = re.search(r"<title>(.*?)</title>", doc, re.S | re.I)
+    manifest.append({"path": path, "file": rel, "title": " ".join(html.unescape(t.group(1)).split()) if t else path})
 
-review.copy_assets(OUT)
+review.copy_assets(OUT, manifest, product_ids)
 
 open(os.path.join(OUT, "CNAME"), "w").write("karmart.pasadenaworks.com\n")
 open(os.path.join(OUT, ".nojekyll"), "w").write("")

@@ -18,4 +18,7 @@ Cart, checkout, account and contact forms are disabled in staging. Theme CSS/JS 
 from karmart.shop / cdn.shopify.com, so staging looks exactly like the live theme.
 
 Deploy: push to `main`; `.github/workflows/pages.yml` publishes `site/` to GitHub Pages.
+The workflow also re-syncs from the live store daily and on "Run workflow".
+All comments in one list: https://karmart.pasadenaworks.com/review/
+
 See `CLAUDE.md` for rebuild, deploy and comment-storage details.

@@ -2,10 +2,11 @@
 
 Self-contained module. Code outside review/ uses only the names in __all__:
 
-    review.head_tags(path, product_ids)  -> HTML to inject before </head>
-    review.copy_assets(out_dir)          -> writes /review/*.js into the site
-
-    review.thread(path, product_ids)     -> Worker thread key (for site/manifest.json)
+    review.head_tags(path, product_ids)          -> HTML to inject before </head>
+    review.copy_assets(out_dir, pages, product_ids)
+        -> writes /review/ into the site: the browser scripts, the all-comments page
+           (/review/, from all.html) and threads.json (thread key -> page).
+           pages = [{"path", "file", "title"}, ...] as build.py wrote them.
 
 Everything else about comments lives here: the Worker URL, thread keys, the browser
 scripts (overlay.js, gate.js), the banner hint, and the Worker itself (worker/).
@@ -15,9 +16,9 @@ Boundary (enforced by tests/test_boundary.py): code outside review/ may use only
 names in __all__, may not import review submodules, and may not mention the Worker URL
 or the browser scripts.
 """
-import hashlib, json, os, shutil
+import hashlib, json, os, re, shutil
 
-__all__ = ["head_tags", "copy_assets", "thread"]
+__all__ = ["head_tags", "copy_assets"]
 
 API = "https://karmart-review.jimmyc316.workers.dev"   # review/worker, KV: karmart-review-COMMENTS
 PASSPHRASE = os.environ.get("KM_PASSPHRASE", "")         # empty = no gate (courtesy lock, not security)
@@ -60,8 +61,35 @@ def head_tags(path, product_ids=None):
             + gate + '<script src="/review/overlay.js" defer></script>\n')
 
 
-def copy_assets(out_dir):
+def page_url(file):
+    """Site URL for a written file: "products/x.html" -> "/products/x", "index.html" -> "/"."""
+    stem = file[:-5] if file.endswith(".html") else file
+    if stem == "index":
+        return "/"
+    return "/" + (stem[:-len("index")] if stem.endswith("/index") else stem)
+
+
+def short_title(title):
+    """Drop Shopify's trailing " – <store>" (en dash) from a page title; keep "|" and "-" in names."""
+    return re.sub(r"\s+–\s+[^–]+$", "", title).strip() or title
+
+
+def threads_index(pages, product_ids=None):
+    """thread key -> {url, path, title} for every built page (used by the all-comments page)."""
+    return {thread(p["path"], product_ids): {"url": page_url(p["file"]), "path": p["path"], "title": short_title(p["title"])}
+            for p in pages}
+
+
+def copy_assets(out_dir, pages, product_ids=None):
     dst = os.path.join(out_dir, "review")
     os.makedirs(dst, exist_ok=True)
     for f in ASSETS:
         shutil.copyfile(os.path.join(HERE, f), os.path.join(dst, f))
+    index = threads_index(pages, product_ids)
+    with open(os.path.join(dst, "threads.json"), "w") as f:
+        json.dump(index, f, indent=1, ensure_ascii=False)
+    # JSON inside <script>: escape "<" so a page title can never close the tag.
+    cfg = json.dumps({"api": API, "pages": index}, ensure_ascii=False).replace("<", "\\u003c")
+    page = open(os.path.join(HERE, "all.html"), encoding="utf-8").read().replace("__CONFIG__", cfg)
+    with open(os.path.join(dst, "index.html"), "w", encoding="utf-8") as f:
+        f.write(page)

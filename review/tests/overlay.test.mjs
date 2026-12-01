@@ -7,12 +7,12 @@ import { readFileSync, existsSync } from "node:fs";
 
 const require = createRequire(import.meta.url);
 const { threadKey } = require("../overlay.js");
-const manifest = new URL("../../site/manifest.json", import.meta.url);
+const index = new URL("../../site/review/threads.json", import.meta.url);
 
-test("overlay threadKey matches build.py for every built page", { skip: !existsSync(manifest) && "site/ not built" }, () => {
-  const pages = JSON.parse(readFileSync(manifest, "utf8"));
-  assert.ok(pages.length > 0);
-  for (const { path, thread } of pages) {
+test("overlay threadKey matches review/__init__.py for every built page", { skip: !existsSync(index) && "site/ not built" }, () => {
+  const threads = JSON.parse(readFileSync(index, "utf8"));
+  assert.ok(Object.keys(threads).length > 0);
+  for (const [thread, { path }] of Object.entries(threads)) {
     assert.equal(threadKey(thread.split(":")[0], "en", "", []), thread, path);
   }
 });
