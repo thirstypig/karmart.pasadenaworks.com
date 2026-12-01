@@ -163,6 +163,10 @@ def transform(doc, path):
     doc = STRIP_LINK.sub("", doc)
     doc = STRIP_PRELOAD.sub("", doc)
     doc = re.sub(r"<script[^>]*>[^<]*checkouts/internal/preloads[^<]*</script>", "", doc)
+    # Stripped tags come and go between fetches and leave blank lines of varying count:
+    # collapse blank runs in <head> so a rebuild of an unchanged store is byte-identical.
+    head, sep, rest = doc.partition("</head>")
+    doc = re.sub(r"\n(?:[ \t]*\n){2,}", "\n\n", head) + sep + rest
     doc = re.sub(r'<meta name="robots"[^>]*>', "", doc)
     doc = re.sub(r'<link rel="canonical"[^>]*>', "", doc)
     doc = rewrite_links(doc)
