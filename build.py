@@ -4,7 +4,7 @@
 - Fetches every live page (home, collections incl. pagination, products, contact, privacy).
 - Keeps the live theme's CSS/JS and images (served from karmart.shop / cdn.shopify.com).
 - Strips analytics/pixels, disables cart + checkout, adds noindex and a staging banner.
-- Injects the review feature (review/: feedback panel + pins, comments in the karmart-review Worker).
+- Injects the review feature module (see review/__init__.py).
 
 Usage: python3 build.py            (writes ./site)
        python3 build.py --refresh  (re-download everything, ignore cache)
@@ -87,8 +87,7 @@ def rewrite_links(doc):
 
 BANNER = ('<div id="km-staging-bar" role="note" style="position:relative;z-index:50;background:#ffd84d;color:#1d1600;'
           'font:600 13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 12px">'
-          'STAGING COPY of karmart.shop for copy review. Cart and checkout are disabled here. '
-          'Use the yellow Feedback tab to comment.</div>')
+          'STAGING COPY of karmart.shop for copy review. Cart and checkout are disabled here.</div>')
 
 DISABLE_JS = """<script>
 /* Staging: no cart, no checkout, no account. */

@@ -1,21 +1,31 @@
 """Review feature for the KARMART staging copy: feedback panel, pins, optional gate.
 
-Self-contained module. build.py uses exactly two calls:
+Self-contained module. Code outside review/ uses only the names in __all__:
 
     review.head_tags(path, product_ids)  -> HTML to inject before </head>
     review.copy_assets(out_dir)          -> writes /review/*.js into the site
 
+    review.thread(path, product_ids)     -> Worker thread key (for site/manifest.json)
+
 Everything else about comments lives here: the Worker URL, thread keys, the browser
-scripts (overlay.js, gate.js) and the Worker itself (worker/, deployed with wrangler).
-Removing the feature = delete this folder and those two calls.
+scripts (overlay.js, gate.js), the banner hint, and the Worker itself (worker/).
+Removing the feature = delete this folder, the import, and those calls.
+
+Boundary (enforced by tests/test_boundary.py): code outside review/ may use only the
+names in __all__, may not import review submodules, and may not mention the Worker URL
+or the browser scripts.
 """
 import hashlib, json, os, shutil
+
+__all__ = ["head_tags", "copy_assets", "thread"]
 
 API = "https://karmart-review.jimmyc316.workers.dev"   # review/worker, KV: karmart-review-COMMENTS
 PASSPHRASE = os.environ.get("KM_PASSPHRASE", "")         # empty = no gate (courtesy lock, not security)
 SALT = "karmart-preview:"
 ASSETS = ("gate.js", "overlay.js")
 HERE = os.path.dirname(os.path.abspath(__file__))
+# Hint appended to the host's staging banner by overlay.js (absent banner = no hint).
+NOTE = {"target": "#km-staging-bar", "text": "Use the yellow Feedback tab to comment."}
 
 
 def page_key(path, product_ids=None):
@@ -41,7 +51,7 @@ def thread(path, product_ids=None):
 
 
 def head_tags(path, product_ids=None):
-    cfg = {"api": API, "page": page_key(path, product_ids)}
+    cfg = {"api": API, "page": page_key(path, product_ids), "note": NOTE}
     gate = ""
     if PASSPHRASE:
         cfg["hash"] = hashlib.sha256((SALT + PASSPHRASE).encode()).hexdigest()

@@ -31,16 +31,33 @@ Local test: `python3 -m http.server 8765 -d site` → http://localhost:8765 (the
 
 ## Feature module isolation
 
-Comments are one self-contained module, `review/`. `build.py` knows nothing about comments beyond
-two calls: `review.head_tags(path, product_ids)` and `review.copy_assets(OUT)`. Keep it that way:
-new review behavior goes in `review/`, and mirroring/transform logic stays in `build.py`.
+Follows the pattern in bahtzang-trader `docs/solutions/integration-issues/feature-module-isolation-pattern.md`
+and tabledrop ADR-001: a feature lives in one folder, host code touches it through a small public
+API, and the boundary is enforced by a test rather than by convention.
+
+The review/comments feature is `review/`. Host code (`build.py`) may use only `review.__all__`:
+`head_tags(path, product_ids)`, `copy_assets(out_dir)`, `thread(path, product_ids)`. It may not
+import review submodules or mention the Worker URL, the browser scripts, or panel wording.
+`review/tests/test_boundary.py` enforces this and runs in CI before every deploy. If it fails,
+move the logic into `review/`; don't widen the allowlist casually.
+
+Deleting the feature = delete `review/`, the `import review` line, and the three calls.
+The banner hint ("Use the yellow Feedback tab…") is added by `overlay.js`, so it goes too.
 
 ```
 review/
-  __init__.py      Worker URL, thread keys, head tags, asset copy (the only Python entry point)
+  __init__.py      public API + Worker URL, thread keys, banner hint (only Python entry point)
   overlay.js       Feedback panel + pins (browser)
   gate.js          optional passphrase gate (browser)
+  tests/           boundary, thread keys, overlay-vs-build key match
   worker/          Cloudflare Worker "karmart-review" (src/, test/, wrangler.toml)
+```
+
+## Test
+
+```sh
+python3 -m unittest discover -s review/tests -t .
+node --test review/tests/*.mjs review/worker/test/*.js
 ```
 
 ## Where comments are stored

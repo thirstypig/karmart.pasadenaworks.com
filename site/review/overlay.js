@@ -369,6 +369,11 @@ html.vr-placing #vr-panel,html.vr-placing #vr-panel *,html.vr-placing #vr-hint,h
       if (currentThread() !== thread) load();
     });
 
+    // The host's staging banner gets the "how to comment" hint from this module, so
+    // removing review/ also removes the hint. Selector and text come from review/__init__.py.
+    const bar = cfg.note && document.querySelector(cfg.note.target);
+    if (bar) bar.append(" " + cfg.note.text);
+
     setOpen(store.get(OPEN_KEY) === "1", false);
     load();
   }

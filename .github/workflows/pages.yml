@@ -10,6 +10,10 @@ jobs:
     environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
     steps:
       - uses: actions/checkout@v4
+      - name: Test (review module boundary, thread keys, Worker)
+        run: |
+          python3 -m unittest discover -s review/tests -t .
+          node --test review/tests/*.mjs review/worker/test/*.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }
