@@ -4,10 +4,6 @@
 `,r===13&&de(t,o+1)===10&&(o+=1),n=o+1)}return n===0?t:e+H(t,n)},xo=t=>{try{return It(xn(t))}catch{return""}},Oo=(t,e,n)=>{let o;try{o=Ie(t,e)}catch{return}try{let r=new b(n.href),s=new _n;return Jt(o,(l,u)=>{bn(s,It(u),typeof l=="string"?It(l):xo(l))}),En(r,`?${Nn(s)}`),L(ft(r))??n}catch{return n}},ko=(t,e)=>{let n=[],o=!0;try{Jt(Ie(t,e),(r,s)=>{typeof r!="string"&&!F&&(o=!1),Et(n,[s,r])})}catch{return}return o?n:void 0},Co=(t,e)=>{let n;if(typeof e!="string"){n=j(m,"input");let o=new F;Rn(wn(o),e),x(n,"type","file"),Sn(n,Tn(o))}else e!=="UTF-8"&&D(t)==="_charset_"?(n=j(m,"textarea"),to(n,e)):(n=j(m,"input"),x(n,"type","hidden"),x(n,"value",e));return x(n,"name",t),n},Mt=null,Io=(t,e)=>{let n=j(m,"form");for(let o=0;o<t.length;o+=2)t[o+1]!==null&&x(n,t[o],t[o+1]);for(let o=0;o<e.length;o+=1)ht(n,Co(e[o][0],e[o][1]));Mt=n;try{ht(jn(m),n),pe(n)}finally{Mt=null,Fn(n)}},Mo=t=>{if(!(!t||R(t)==="input"&&D(w(t,"type")??"")==="image"))return w(t,"value")??void 0},Do=t=>{ee(t)===Mt&&Zt(t)},Me=(t,e,n)=>{if(!et(t))return Y;if(ke(t,e)==="dialog"){let c=ue&&eo(t,"dialog"),p=Mo(e);return{__proto__:null,go:()=>(c&&ue(c,p),!1)}}let r=Ct(t,e),s=bo(t,e,n);if(k(r)){let c={target:St?"":s,noReferrer:Bt(w(t,"rel"),null,rt()),replaces:!1},p=Oo(t,e,r);return p&&et(t)?{__proto__:null,here:c.target==="",go:()=>(q(p,"submit",c),c.target==="")}:Y}let l=Ce(t,e);if(!l)return Y;let u=["action",l.href,"method",G(t,e,"formmethod","method"),"enctype",G(t,e,"formenctype","enctype"),"target",s||"_self","accept-charset",w(t,"accept-charset"),"rel",w(t,"rel")],f=ko(t,e);return f&&et(t)?{__proto__:null,go:()=>(Io(u,f),s==="")}:Y},Lo=(t,e,n)=>({__proto__:null,plan:()=>Me(t,e,n)}),vo=t=>{if(!t.isTrusted)return;let e=ee(t);if(R(e)!=="form")return;let n=ne?ne(t):null;if(!k(Ct(e,n)))return;let o=n?z(Ot,n):void 0;Oe(t,"submit",Lo(e,n,o?.details??it),o)},Dt=t=>{try{return Bn(t)}catch{return null}},Ao=t=>{try{return zn(t)}catch{try{return qn(t)}catch{return null}}},Po=(t,e,n)=>{let o=Ao(t);if(o)return o;let r=M(t);return r===null&&(n||t!==e)?Dt(t):r},Lt=t=>{try{return R(t)!=="fieldset"&&Vn(t,":disabled")}catch{return!1}},Fo=t=>{try{let e=R(t);if(e==="summary"){let o=M(t);return R(o)==="details"&&Xn(o,":scope > summary")===t}if(e==="button"){let o=Gn(t);return(o==="submit"||o==="reset")&&oe(t)!==null&&!Lt(t)}let n=e==="input"?Yn(t):"";return n==="submit"||n==="image"||n==="reset"?re(t)!==null&&!Lt(t):n==="checkbox"||n==="radio"||n==="file"||n==="color"}catch{return!1}},Ho=(t,e,n)=>{let o,r;try{o=le(t),r=ie(t)}catch{return}if(!(o!==m||(n?ie(t,Lr):r)===m))for(let s=t;s!==null;){let l=R(s);if(l==="a"||l==="area")return l==="a"||et(s)?s:void 0;if(!e||Fo(s))return;s=Po(s,r,n)}},De=t=>{t.here?xt(t.go):t.go()},Le=(t,e,n,o)=>{let r=Ho(t,e,n);return!r||!k(be(r))?!1:(De(xe(r,"click",o)),!0)},Uo=t=>{try{return te(t)}catch{return}};HTMLElement.prototype.click={click(){(Lt(this)||!Le(this,!0,!0,it))&&ae(this)}}.click,EventTarget.prototype.dispatchEvent={dispatchEvent(t){if(Uo(t)==="click"&&!yt(t)){let e=Se(t);if(e&&Le(this,Jn(t),Qn(t),e))return!0}return Zn(this,t)}}.dispatchEvent,HTMLFormElement.prototype.submit={submit(){let t=R(this)==="form"&&le(this)===m&&k(Ct(this,null))?Me(this,null,it):void 0;if(t){De(t);return}pe(this)}}.submit;let Wo=t=>{let e=_(vr,t);return e!==null&&_(Ar,e[1]??"")!==null};y.windowOpen==="enforce"&&(d.open={open(t,e,n){let o=t===void 0?"":`${t}`,r=e===void 0?"_blank":`${e}`,s=n===void 0?"":`${n}`,l=L(o,tt(m));if(!k(l))return fe(d,o,r,s);let u={target:St?"":Q(r||"_blank",it),noReferrer:Wo(s)||rt(),replaces:!1};return u.target===""?xt(()=>q(l,"navigate",u)):q(l,"navigate",u),null}}.open);let $o=i(Element.prototype.attachShadow),Ko=a(ShadowRoot.prototype,"mode"),X=(t,e)=>{let n=Object.getOwnPropertyDescriptor(t,e);return n?.get?i(n.get):void 0},vt=X(ShadowRoot.prototype,"clonable"),ve=X(ShadowRoot.prototype,"delegatesFocus"),Ae=X(ShadowRoot.prototype,"serializable"),Pe=X(ShadowRoot.prototype,"slotAssignment"),Fe=X(ShadowRoot.prototype,"customElementRegistry"),jo=d.customElements,Bo=Boolean,He=t=>kt(t,!0),zo=Node.prototype.cloneNode,qo=Document.prototype.importNode,Ue=HTMLElement.prototype.attachInternals,W=a(Node.prototype,"firstChild"),Yo=a(Node.prototype,"lastChild"),ct=a(Node.prototype,"nextSibling"),Go=i(Node.prototype.contains),We=a(Node.prototype,"nodeName"),Xo=a(Element.prototype,"shadowRoot"),$e=a(HTMLTemplateElement.prototype,"content"),Vo=i(Element.prototype.matches),At=t=>{try{return Xo(t)}catch{return null}},Ke=t=>R(t)==="template"&&K(t)===fn,Jo=t=>{try{return!Vo(t,":defined")}catch{return!1}},Qo=t=>{let e={__proto__:null,mode:"closed",clonable:!0};if(ve&&(e.delegatesFocus=ve(t)),Ae&&(e.serializable=Ae(t)),Pe&&(e.slotAssignment=Pe(t)),Fe){let n=Fe(t);n!==jo&&(e.customElementRegistry=n)}return e},Pt=new B,je=new wt,Ft=!1,v,Ht=new wt,Be=(t,e)=>{let n=e,o=!1;if(vt&&e!==null&&(typeof e=="object"||typeof e=="function")){let s=`${e.mode}`,l=Bo(e.clonable);o=l&&s==="closed",n={__proto__:e,mode:s,clonable:l&&!o}}let r=$o(t,n);return Ko(r)==="closed"&&(U(r,"click",He,!0),U(r,"auxclick",He,!0)),o&&(Tt(Pt,t,r),Rt(je,r),Ft=!0),r},ze=(t,e,n)=>{let o;try{o=Be(e,Qo(t))}catch{return}for(let r=W(t);r;r=ct(r))ht(o,n(r))},qe=(t,e,n,o=W(t))=>{for(let r=o,s=W(e);r&&s;)n(r,s),r=ct(r),s=ct(s)},Zo=(t,e,n)=>{let o={__proto__:null},r=0;for(let l=t,u=M(l)||Dt(l);u;l=u,u=M(l)||Dt(l))o[r]=l,r+=1;let s=e;for(;s&&r>0;){r-=1;let l=o[r],u=M(l),f=null;u?n(s,u,(c,p)=>{p===l&&(f=c)}):f=At(s),s=f}return s},Ye=t=>{if(!v||!Jo(t)||ot(Ht,t))return;let e=Zo(t,v.source,v.pairs),n=e&&z(Pt,e);n&&R(t)===mt(e)&&K(t)===K(e)&&(Rt(Ht,t),ze(n,t,v.cloneChild))},tr={attachShadow(t){return Ye(this),Be(this,t)}}.attachShadow;if(Element.prototype.attachShadow=tr,Ue&&(HTMLElement.prototype.attachInternals={attachInternals(...t){return Ye(this),O(Ue,this,t)}}.attachInternals),vt){let{configurable:t,enumerable:e}=Object.getOwnPropertyDescriptor(ShadowRoot.prototype,"clonable");me(ShadowRoot.prototype,"clonable",{__proto__:null,configurable:t,enumerable:e,get:Object.getOwnPropertyDescriptor({get clonable(){return ot(je,this)||vt(this)}},"clonable").get})}let er=(t,e,n,o,r)=>{let s={__proto__:null},l=0,u=(f,c)=>{s[l]=f,s[l+1]=c,l+=2};for(r?u(t,e):o(t,e,u);l>0;){l-=2;let f=s[l],c=s[l+1];if(We(f)===We(c)){let p=z(Pt,f);p&&!ot(Ht,c)&&ze(p,c,n),o(f,c,u),Ke(f)&&Ke(c)&&u($e(f),$e(c));let h=At(f),g=At(c);h&&g&&u(h,g)}}},Ut=(t,e,n,o,r,s=qe,l=!0)=>{if(!Ft)return O(t,e,n);let u=v;v={__proto__:null,source:o,cloneChild:r,pairs:s};let f;try{f=O(t,e,n)}finally{v=u}return er(o,f,r,s,l),f},Wt={cloneNode(...t){return Ut(zo,this,t,this,e=>O(Wt,e,[!0]))}}.cloneNode;Node.prototype.cloneNode=Wt;let Ge={importNode(...t){return Ut(qo,this,t,t[0],e=>O(Ge,this,[e,!0]))}}.importNode;Document.prototype.importNode=Ge;let nr=a(Range.prototype,"startContainer"),or=a(Range.prototype,"startOffset"),rr=a(Range.prototype,"endContainer"),sr=a(Range.prototype,"commonAncestorContainer"),cr=Range.prototype.cloneContents,lr=Range.prototype.extractContents,Xe=(t,e)=>{if(t===e||!Go(t,e))return null;let n=e;for(;M(n)!==t;)n=M(n);return n},ir=(t,e)=>{let n=W(t);for(let o=e;n&&o>0;o-=1)n=ct(n);return n},Ve=(t,e,n,o)=>{if(!Ft)return O(t,e,n);let r=nr(e),s=or(e),l=rr(e),u=(f,c,p)=>{let h=Xe(f,r),g=Xe(f,l);if(o&&(h||g||f===r||f===l)){let A=W(c),E=Yo(c);h&&A&&p(h,A),g&&E&&p(g,E);return}qe(f,c,p,f===r?ir(f,s):h??W(f))};return Ut(t,e,n,sr(e),f=>O(Wt,f,[!0]),u,!1)};Range.prototype.cloneContents={cloneContents(...t){return Ve(cr,this,t,!1)}}.cloneContents,Range.prototype.extractContents={extractContents(...t){return Ve(lr,this,t,!0)}}.extractContents;let ar=typeof TrustedHTML=="function"?i(TrustedHTML.prototype.toString):void 0,pr=d.trustedTypes,ur=typeof TrustedTypePolicyFactory=="function"?i(TrustedTypePolicyFactory.prototype.createPolicy):void 0,fr=typeof TrustedTypePolicy=="function"?i(TrustedTypePolicy.prototype.createHTML):void 0,V,$t,dr=t=>{if(V===void 0)try{V=ur(pr,Fr,{__proto__:null,createHTML:e=>{if(e!==$t)throw new TypeError("The exit interstitial policy makes only the markup that the guard opened.");return e}})}catch{V=null}if(V){$t=t;try{return fr(V,t)}catch{return}finally{$t=void 0}}},Je=(t,e)=>Pr[t]===!0||e&&t==="noscript",yr=t=>{let e="",n=0;pt.lastIndex=0;for(let o=_(pt,t);o;o=_(pt,t)){let r=o[1]?ye(o[1],16):ye(o[2],10);e+=`${H(t,n,o.index)}${r<128?co(r):"\uFFFD"}`,n=pt.lastIndex}return D(e+H(t,n))==="closed"},hr=(t,e,n)=>{if(n==="script"){let o=0;at.lastIndex=e;for(let r=_(at,t);r;r=_(at,t))if(r[1]==="/"){if(o<2)return r.index;o=1}else r[1]===""?o=o===1?2:o:r[0]==="-->"?o=0:(o=o||1,at.lastIndex=r.index+2)}else if(n!=="plaintext"){Xt.lastIndex=e;for(let o=_(Xt,t);o;o=_(Xt,t))if(D(o[1])===n)return o.index}return-1},mr=(t,e,n)=>{let o=!0,r;try{r=ar(t)}catch{o=!1,r=`${t}`}let s={__proto__:null},l=!1,u=(E,S)=>{let $=!S;P.lastIndex=E;for(let C=_(P,r);C;C=_(P,r)){if(C[2])return P.lastIndex;if(!$&&D(C[3])==="shadowrootmode"){$=!0;let jt=C[4]??C[5]??C[6];if(jt!==void 0&&yr(jt)){let tn=r[P.lastIndex-1],en=C[6]===void 0&&(tn==='"'||tn==="'")?P.lastIndex-1:P.lastIndex;s[en-jt.length]=en,l=!0}}}return-1},f=Je(e,n)?0:-1,c=f===0||dn[e]?-1:0,p;for(;c>=0;){p&&(c=hr(r,c,p),p=void 0),qt.lastIndex=c;let E=c<0?null:_(qt,r);if(!E)break;if(c=qt.lastIndex,E[1])r[c]===">"?c+=1:r[c]==="-"&&r[c+1]===">"?c+=2:(Yt.lastIndex=c,c=_(Yt,r)?Yt.lastIndex:-1);else if(E[2])Gt.lastIndex=c,c=_(Gt,r)?Gt.lastIndex:-1;else{let S=D(E[4]),$=E[3]==="";if(c=u(c,$&&S==="template"),$&&Je(S,n)){f=c;break}p=$&&dn[S]?S:void 0}}if(f>=0){Z.lastIndex=f;for(let E=_(Z,r);E;E=_(Z,r))u(Z.lastIndex-1,!0),Z.lastIndex=E.index+1}if(!l)return o?t:r;let h="",g=0;for(ut.lastIndex=0;_(ut,r);){let E=s[ut.lastIndex];E!==void 0&&(h+=`${H(r,g,ut.lastIndex)}open`,g=E)}let A=h+H(r,g);return o?dr(A)??t:A},gr=t=>{try{return K(t)===fn?mt(t):"svg"}catch{return}},Er=[[Element.prototype,"setHTMLUnsafe",!0],[ShadowRoot.prototype,"setHTMLUnsafe",!0],[Document,"parseHTMLUnsafe",!1],[Element.prototype,"setHTML",!0],[ShadowRoot.prototype,"setHTML",!0],[Document,"parseHTML",!1]];for(let[t,e,n]of Er){let o=t[e];typeof o=="function"&&(t[e]={[e](...r){return r.length>0&&(r[0]=mr(r[0],gr(this),n)),O(o,this,r)}}[e])}let Kt=()=>{T&&U(T,"navigate",mo,!0),nt(d,"click",kt,!0),nt(d,"auxclick",kt,!0),nt(d,"submit",vo,!0),nt(d,"formdata",Do,!0)};Kt();let lt=Reflect.apply,_r=Document.prototype.open,Qe=Document.prototype.write,wr=Document.prototype.writeln,Tr=d.trustedTypes?.emptyHTML??"",Rr=m.implementation.createDocument(null,null,null),Sr=a(DOMException.prototype,"name"),Nr=t=>{try{return Sr(t)==="InvalidStateError"}catch{return!1}},Ze=(t,e,n)=>{try{lt(e,Rr,n)}catch(o){if(!Nr(o))throw o}try{lt(Qe,t,[Tr])}finally{Kt()}return lt(e,t,n)},br={open(...t){try{return lt(_r,this,t)}finally{Kt()}},write(...t){return Ze(this,Qe,t)},writeln(...t){return Ze(this,wr,t)}};for(let t of["open","write","writeln"])Object.defineProperty(Document.prototype,t,{...Object.getOwnPropertyDescriptor(Document.prototype,t),value:br[t]})}yn({"site":"karmart.shop","exitPath":"\/url"});})();
 //# sourceURL=exit-interstitial.js
 </script>
-<script data-source-attribution="shopify.event_observer.bootstrap">
-(function(){let e=navigator,t=`prototype`,n=`sendBeacon`,r=e[n],i=fetch,a=XMLHttpRequest[t],{open:o,send:s}=a,c=`EventListener`,l=`add${c}`,u=`remove${c}`,d=EventTarget[t],f=d[l],p=d[u],m=e=>Error((e=document.currentScript)&&[e?.src,e?.id||e?.dataset?.sourceAttribution]),h=(e=[],t=0)=>(e.p=n=>e[t++%1e3]=n,[e,t=>(e.forEach(e.p=t),e.length=0)]),[g,_]=h(),[v,y]=h(),b,x=new WeakMap,S=e=>e&&g.p([e,b||[m()]]);d[l]=function(e,t,n){let r=this,i=t?.handleEvent||t,a=x.get(t),o=m();i?.call&&!a&&x.set(t,a=function(e){b=[o,e.type];try{i.call(t==i?this:t,e)}finally{b=null}}),v.p([e,o,a,r?.tagName||r+``,r?.id]),f.call(r,e,a||t,n)},d[u]=function(e,t,n){p.call(this,e,x.get(t)||t,n)},a.open=function(e,t){x.set(this,[t+``,e]),o.apply(this,arguments)},a.send=function(e){S(x.get(this)),s.call(this,e)},fetch=(e,t)=>(S([(e?.url||e)+``,t?.method]),i(e,t)),e[n]=(t,n)=>(S([t+``,``]),r.call(e,t,n)),setTimeout(()=>import("https://karmart.shop/cdn/shopifycloud/storefront/assets/storefront/event_observer_reporter-ed358274.js").then(e=>e.$(_,y,f,i,`77041008867`)))})();
-//# sourceURL=event-observer-collector.js
-</script>
 
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -88,7 +84,7 @@
 
 
 
-<script id="__st">var __st={"a":77041008867,"offset":-28800,"reqid":"12cb45c7-c281-4f10-be3d-732588717cc7-1796096096","pageurl":"karmart.shop\/collections\/babybright","u":"cb4bb1a75b64","p":"collection","rtyp":"collection","rid":460472123619};</script>
+<script id="__st">var __st={"a":77041008867,"offset":-28800,"reqid":"88314197-2e00-4891-b5e7-9303ea4e709f-1796099963","pageurl":"karmart.shop\/collections\/babybright","u":"059ce754da14","p":"collection","rtyp":"collection","rid":460472123619};</script>
 
 
 
@@ -480,9 +476,9 @@
 
 
 
-<meta name="shopify-y" content="1a8038c0-ae0a-4f72-9aab-9b6427133ddc" data-expiration="1827653696000"><meta name="shopify-s" content="8ea7cc1b-2c8a-4978-9d6e-fc31e426b756" data-expiration="1796097896000"><meta name="request-id" content="12cb45c7-c281-4f10-be3d-732588717cc7-1796096096"        >
+<meta name="shopify-y" content="37e6e6f8-b232-4b61-b512-62b88a962c20" data-expiration="1827657563000"><meta name="shopify-s" content="ccb9ed37-8fef-4631-9165-6e2e30f6065c" data-expiration="1796101763000"><meta name="request-id" content="88314197-2e00-4891-b5e7-9303ea4e709f-1796099963"        >
 <meta name="robots" content="noindex,nofollow">
-<script>window.KARMART_REVIEW={"api": "https://vipok-review.jimmyc316.workers.dev", "page": "km-c-babybright"};</script>
+<script>window.KARMART_REVIEW={"api": "https://karmart-review.jimmyc316.workers.dev", "page": "c-babybright"};</script>
 <script src="/review/overlay.js" defer></script>
 <script>
 /* Staging: no cart, no checkout, no account. */
@@ -2127,7 +2123,7 @@ Price
   >
     <div class="price__container"><div class="price__regular"><span class="visually-hidden visually-hidden--inline">Regular price</span>
           <span class="price-item price-item--regular">
-            $20.00 USD
+            $20.00
           </span></div>
       <div class="price__sale">
           <span class="visually-hidden visually-hidden--inline">Regular price</span>
@@ -2139,7 +2135,7 @@ Price
             </s>
           </span><span class="visually-hidden visually-hidden--inline">Sale price</span>
         <span class="price-item price-item--sale price-item--last">
-          $20.00 USD
+          $20.00
         </span>
       </div></div></div>
 
@@ -2248,7 +2244,7 @@ Price
   >
     <div class="price__container"><div class="price__regular"><span class="visually-hidden visually-hidden--inline">Regular price</span>
           <span class="price-item price-item--regular">
-            From $5.00 USD
+            From $5.00
           </span></div>
       <div class="price__sale">
           <span class="visually-hidden visually-hidden--inline">Regular price</span>
@@ -2260,7 +2256,7 @@ Price
             </s>
           </span><span class="visually-hidden visually-hidden--inline">Sale price</span>
         <span class="price-item price-item--sale price-item--last">
-          From $5.00 USD
+          From $5.00
         </span>
       </div></div></div>
 
@@ -2371,7 +2367,7 @@ Price
   >
     <div class="price__container"><div class="price__regular"><span class="visually-hidden visually-hidden--inline">Regular price</span>
           <span class="price-item price-item--regular">
-            $9.00 USD
+            $9.00
           </span></div>
       <div class="price__sale">
           <span class="visually-hidden visually-hidden--inline">Regular price</span>
@@ -2383,7 +2379,7 @@ Price
             </s>
           </span><span class="visually-hidden visually-hidden--inline">Sale price</span>
         <span class="price-item price-item--sale price-item--last">
-          $9.00 USD
+          $9.00
         </span>
       </div></div></div>
 
@@ -2494,7 +2490,7 @@ Price
   >
     <div class="price__container"><div class="price__regular"><span class="visually-hidden visually-hidden--inline">Regular price</span>
           <span class="price-item price-item--regular">
-            $9.50 USD
+            $9.50
           </span></div>
       <div class="price__sale">
           <span class="visually-hidden visually-hidden--inline">Regular price</span>
@@ -2506,7 +2502,7 @@ Price
             </s>
           </span><span class="visually-hidden visually-hidden--inline">Sale price</span>
         <span class="price-item price-item--sale price-item--last">
-          $9.50 USD
+          $9.50
         </span>
       </div></div></div>
 
@@ -2617,7 +2613,7 @@ Price
   >
     <div class="price__container"><div class="price__regular"><span class="visually-hidden visually-hidden--inline">Regular price</span>
           <span class="price-item price-item--regular">
-            $9.00 USD
+            $9.00
           </span></div>
       <div class="price__sale">
           <span class="visually-hidden visually-hidden--inline">Regular price</span>
@@ -2629,7 +2625,7 @@ Price
             </s>
           </span><span class="visually-hidden visually-hidden--inline">Sale price</span>
         <span class="price-item price-item--sale price-item--last">
-          $9.00 USD
+          $9.00
         </span>
       </div></div></div>
 
@@ -2740,7 +2736,7 @@ Price
   >
     <div class="price__container"><div class="price__regular"><span class="visually-hidden visually-hidden--inline">Regular price</span>
           <span class="price-item price-item--regular">
-            $8.00 USD
+            $8.00
           </span></div>
       <div class="price__sale">
           <span class="visually-hidden visually-hidden--inline">Regular price</span>
@@ -2752,7 +2748,7 @@ Price
             </s>
           </span><span class="visually-hidden visually-hidden--inline">Sale price</span>
         <span class="price-item price-item--sale price-item--last">
-          $8.00 USD
+          $8.00
         </span>
       </div></div></div>
 
@@ -2863,7 +2859,7 @@ Price
   >
     <div class="price__container"><div class="price__regular"><span class="visually-hidden visually-hidden--inline">Regular price</span>
           <span class="price-item price-item--regular">
-            $10.00 USD
+            $10.00
           </span></div>
       <div class="price__sale">
           <span class="visually-hidden visually-hidden--inline">Regular price</span>
@@ -2875,7 +2871,7 @@ Price
             </s>
           </span><span class="visually-hidden visually-hidden--inline">Sale price</span>
         <span class="price-item price-item--sale price-item--last">
-          $10.00 USD
+          $10.00
         </span>
       </div></div></div>
 
@@ -2986,7 +2982,7 @@ Price
   >
     <div class="price__container"><div class="price__regular"><span class="visually-hidden visually-hidden--inline">Regular price</span>
           <span class="price-item price-item--regular">
-            $10.00 USD
+            $10.00
           </span></div>
       <div class="price__sale">
           <span class="visually-hidden visually-hidden--inline">Regular price</span>
@@ -2998,7 +2994,7 @@ Price
             </s>
           </span><span class="visually-hidden visually-hidden--inline">Sale price</span>
         <span class="price-item price-item--sale price-item--last">
-          $10.00 USD
+          $10.00
         </span>
       </div></div></div>
 
@@ -3109,7 +3105,7 @@ Price
   >
     <div class="price__container"><div class="price__regular"><span class="visually-hidden visually-hidden--inline">Regular price</span>
           <span class="price-item price-item--regular">
-            $12.00 USD
+            $12.00
           </span></div>
       <div class="price__sale">
           <span class="visually-hidden visually-hidden--inline">Regular price</span>
@@ -3121,7 +3117,7 @@ Price
             </s>
           </span><span class="visually-hidden visually-hidden--inline">Sale price</span>
         <span class="price-item price-item--sale price-item--last">
-          $12.00 USD
+          $12.00
         </span>
       </div></div></div>
 
@@ -3232,7 +3228,7 @@ Price
   >
     <div class="price__container"><div class="price__regular"><span class="visually-hidden visually-hidden--inline">Regular price</span>
           <span class="price-item price-item--regular">
-            $10.00 USD
+            $10.00
           </span></div>
       <div class="price__sale">
           <span class="visually-hidden visually-hidden--inline">Regular price</span>
@@ -3244,7 +3240,7 @@ Price
             </s>
           </span><span class="visually-hidden visually-hidden--inline">Sale price</span>
         <span class="price-item price-item--sale price-item--last">
-          $10.00 USD
+          $10.00
         </span>
       </div></div></div>
 
@@ -3355,7 +3351,7 @@ Price
   >
     <div class="price__container"><div class="price__regular"><span class="visually-hidden visually-hidden--inline">Regular price</span>
           <span class="price-item price-item--regular">
-            $9.00 USD
+            $9.00
           </span></div>
       <div class="price__sale">
           <span class="visually-hidden visually-hidden--inline">Regular price</span>
@@ -3367,7 +3363,7 @@ Price
             </s>
           </span><span class="visually-hidden visually-hidden--inline">Sale price</span>
         <span class="price-item price-item--sale price-item--last">
-          $9.00 USD
+          $9.00
         </span>
       </div></div></div>
 
@@ -3468,7 +3464,7 @@ Price
   >
     <div class="price__container"><div class="price__regular"><span class="visually-hidden visually-hidden--inline">Regular price</span>
           <span class="price-item price-item--regular">
-            $17.00 USD
+            $17.00
           </span></div>
       <div class="price__sale">
           <span class="visually-hidden visually-hidden--inline">Regular price</span>
@@ -3480,7 +3476,7 @@ Price
             </s>
           </span><span class="visually-hidden visually-hidden--inline">Sale price</span>
         <span class="price-item price-item--sale price-item--last">
-          $17.00 USD
+          $17.00
         </span>
       </div></div></div>
 
@@ -3581,7 +3577,7 @@ Price
   >
     <div class="price__container"><div class="price__regular"><span class="visually-hidden visually-hidden--inline">Regular price</span>
           <span class="price-item price-item--regular">
-            From $8.50 USD
+            From $8.50
           </span></div>
       <div class="price__sale">
           <span class="visually-hidden visually-hidden--inline">Regular price</span>
@@ -3593,7 +3589,7 @@ Price
             </s>
           </span><span class="visually-hidden visually-hidden--inline">Sale price</span>
         <span class="price-item price-item--sale price-item--last">
-          From $8.50 USD
+          From $8.50
         </span>
       </div></div></div>
 
@@ -3704,7 +3700,7 @@ Price
   >
     <div class="price__container"><div class="price__regular"><span class="visually-hidden visually-hidden--inline">Regular price</span>
           <span class="price-item price-item--regular">
-            $9.00 USD
+            $9.00
           </span></div>
       <div class="price__sale">
           <span class="visually-hidden visually-hidden--inline">Regular price</span>
@@ -3716,7 +3712,7 @@ Price
             </s>
           </span><span class="visually-hidden visually-hidden--inline">Sale price</span>
         <span class="price-item price-item--sale price-item--last">
-          $9.00 USD
+          $9.00
         </span>
       </div></div></div>
 
@@ -3827,7 +3823,7 @@ Price
   >
     <div class="price__container"><div class="price__regular"><span class="visually-hidden visually-hidden--inline">Regular price</span>
           <span class="price-item price-item--regular">
-            $9.00 USD
+            $9.00
           </span></div>
       <div class="price__sale">
           <span class="visually-hidden visually-hidden--inline">Regular price</span>
@@ -3839,7 +3835,7 @@ Price
             </s>
           </span><span class="visually-hidden visually-hidden--inline">Sale price</span>
         <span class="price-item price-item--sale price-item--last">
-          $9.00 USD
+          $9.00
         </span>
       </div></div></div>
 
@@ -3950,7 +3946,7 @@ Price
   >
     <div class="price__container"><div class="price__regular"><span class="visually-hidden visually-hidden--inline">Regular price</span>
           <span class="price-item price-item--regular">
-            $9.00 USD
+            $9.00
           </span></div>
       <div class="price__sale">
           <span class="visually-hidden visually-hidden--inline">Regular price</span>
@@ -3962,7 +3958,7 @@ Price
             </s>
           </span><span class="visually-hidden visually-hidden--inline">Sale price</span>
         <span class="price-item price-item--sale price-item--last">
-          $9.00 USD
+          $9.00
         </span>
       </div></div></div>
 
@@ -4076,7 +4072,7 @@ Price
   >
     <div class="price__container"><div class="price__regular"><span class="visually-hidden visually-hidden--inline">Regular price</span>
           <span class="price-item price-item--regular">
-            From $5.00 USD
+            From $5.00
           </span></div>
       <div class="price__sale">
           <span class="visually-hidden visually-hidden--inline">Regular price</span>
@@ -4088,7 +4084,7 @@ Price
             </s>
           </span><span class="visually-hidden visually-hidden--inline">Sale price</span>
         <span class="price-item price-item--sale price-item--last">
-          From $5.00 USD
+          From $5.00
         </span>
       </div></div></div>
 
@@ -4205,7 +4201,7 @@ Price
   >
     <div class="price__container"><div class="price__regular"><span class="visually-hidden visually-hidden--inline">Regular price</span>
           <span class="price-item price-item--regular">
-            From $5.00 USD
+            From $5.00
           </span></div>
       <div class="price__sale">
           <span class="visually-hidden visually-hidden--inline">Regular price</span>
@@ -4217,7 +4213,7 @@ Price
             </s>
           </span><span class="visually-hidden visually-hidden--inline">Sale price</span>
         <span class="price-item price-item--sale price-item--last">
-          From $5.00 USD
+          From $5.00
         </span>
       </div></div></div>
 
@@ -4334,7 +4330,7 @@ Price
   >
     <div class="price__container"><div class="price__regular"><span class="visually-hidden visually-hidden--inline">Regular price</span>
           <span class="price-item price-item--regular">
-            From $4.00 USD
+            From $4.00
           </span></div>
       <div class="price__sale">
           <span class="visually-hidden visually-hidden--inline">Regular price</span>
@@ -4346,7 +4342,7 @@ Price
             </s>
           </span><span class="visually-hidden visually-hidden--inline">Sale price</span>
         <span class="price-item price-item--sale price-item--last">
-          From $4.00 USD
+          From $4.00
         </span>
       </div></div></div>
 
@@ -4460,7 +4456,7 @@ Price
   >
     <div class="price__container"><div class="price__regular"><span class="visually-hidden visually-hidden--inline">Regular price</span>
           <span class="price-item price-item--regular">
-            $10.00 USD
+            $10.00
           </span></div>
       <div class="price__sale">
           <span class="visually-hidden visually-hidden--inline">Regular price</span>
@@ -4472,7 +4468,7 @@ Price
             </s>
           </span><span class="visually-hidden visually-hidden--inline">Sale price</span>
         <span class="price-item price-item--sale price-item--last">
-          $10.00 USD
+          $10.00
         </span>
       </div></div></div>
 

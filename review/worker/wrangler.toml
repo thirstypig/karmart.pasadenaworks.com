@@ -1,0 +1,12 @@
+name = "karmart-review"
+main = "src/index.js"
+compatibility_date = "2026-09-01"
+
+[vars]
+# Browsers may call this Worker only from the staging site (and the local test server).
+ALLOWED_ORIGINS = "https://karmart.pasadenaworks.com,http://localhost:8765"
+
+# Dedicated namespace for KARMART staging comments; never share it with another project.
+[[kv_namespaces]]
+binding = "COMMENTS"
+id = "4d25252912594ecbb9245128bf687c0e"  # karmart-review-COMMENTS

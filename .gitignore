@@ -1,4 +1,8 @@
 .cache/
 *.png
 shot.py
-src/
+/src/
+.wrangler/
+node_modules/
+__pycache__/
+.DS_Store

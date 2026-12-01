@@ -4,20 +4,18 @@
 - Fetches every live page (home, collections incl. pagination, products, contact, privacy).
 - Keeps the live theme's CSS/JS and images (served from karmart.shop / cdn.shopify.com).
 - Strips analytics/pixels, disables cart + checkout, adds noindex and a staging banner.
-- Injects the review gate + comment panel (reused from VIPOK, keyed per page with a km- prefix).
+- Injects the review feature (review/: feedback panel + pins, comments in the karmart-review Worker).
 
 Usage: python3 build.py            (writes ./site)
        python3 build.py --refresh  (re-download everything, ignore cache)
 """
-import hashlib, json, os, re, sys, subprocess, time, html
-from urllib.parse import urlparse, parse_qs
+import hashlib, json, os, re, sys, subprocess, time
+
+import review  # self-contained feature module: see review/__init__.py
 
 LIVE = "https://karmart.shop"
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
 CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".cache")
-REVIEW_API = "https://vipok-review.jimmyc316.workers.dev"   # shared review Worker
-PASSPHRASE = os.environ.get("KM_PASSPHRASE", "")  # empty = no gate
-SALT = "karmart-preview:"
 REFRESH = "--refresh" in sys.argv
 
 def get(path):
@@ -64,17 +62,7 @@ for h in coll_handles:
         if n > 1:
             pages[f"/collections/{h}?page={n}"] = f"collections/{h}-page-{n}.html"
 
-# short, unique thread keys for the review Worker (3 slugs, each <= 24 chars)
-def page_key(path):
-    if path == "/": return "km-home"
-    if path.startswith("/products/"):
-        h = path.split("/")[-1]
-        pid = next((str(p["id"]) for p in products if p["handle"] == h), hashlib.md5(h.encode()).hexdigest())
-        return "km-p-" + pid[-10:]
-    if path.startswith("/collections"):
-        h = path.split("/")[-1].replace("?page=", "-p") or "list"
-        return ("km-c-" + h)[:24]
-    return ("km-" + path.strip("/").split("/")[-1])[:24]
+product_ids = {p["handle"]: p["id"] for p in products}
 
 # ---------- transforms ----------
 STRIP_SCRIPT = re.compile(r"<script\b[^>]*>(?:(?!</script>).)*?(trekkie|monorail|web-pixels|webPixelsManager|ShopifyAnalytics|shop_events|shopify-perf-kit|boomerang|PreviewBarInjector|consent-tracking|shop\.app/checkouts|shopify_pay|ShopifyPay|pay\.shopify|shop-js|captcha)(?:(?!</script>).)*?</script>", re.S | re.I)
@@ -110,16 +98,6 @@ document.addEventListener('click',function(e){var l=e.target.closest&&e.target.c
  var h=l.getAttribute('href')||'';if(/^\\/(cart|checkout|account)/.test(h)||/shop\\.app|checkout\\.shopify/.test(h)){e.preventDefault();}},true);
 </script>"""
 
-def review_head(key):
-    cfg = {"api": REVIEW_API, "page": key}
-    if PASSPHRASE:  # optional courtesy gate; off by default
-        cfg["hash"] = hashlib.sha256((SALT + PASSPHRASE).encode()).hexdigest()
-    gate = '<script src="/review/gate.js"></script>\n' if PASSPHRASE else ''
-    cfg = json.dumps(cfg)
-    return (f'<meta name="robots" content="noindex,nofollow">\n'
-            f'<script>window.KARMART_REVIEW={cfg};</script>\n'
-            + gate +'<script src="/review/overlay.js" defer></script>\n')
-
 def transform(doc, path):
     doc = STRIP_SCRIPT.sub("", doc)
     doc = STRIP_SRC.sub("", doc)
@@ -129,7 +107,8 @@ def transform(doc, path):
     doc = re.sub(r'<meta name="robots"[^>]*>', "", doc)
     doc = re.sub(r'<link rel="canonical"[^>]*>', "", doc)
     doc = rewrite_links(doc)
-    doc = doc.replace("</head>", review_head(page_key(path)) + DISABLE_JS + "\n</head>", 1)
+    doc = doc.replace("</head>", '<meta name="robots" content="noindex,nofollow">\n'
+                      + review.head_tags(path, product_ids) + DISABLE_JS + "\n</head>", 1)
     doc = re.sub(r"(<body\b[^>]*>)", r"\1" + BANNER, doc, count=1)
     return doc
 
@@ -141,13 +120,9 @@ for path, rel in pages.items():
     dst = os.path.join(OUT, rel)
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     open(dst, "w", encoding="utf-8").write(doc)
-    manifest.append({"path": path, "file": rel, "thread": page_key(path)})
+    manifest.append({"path": path, "file": rel, "thread": review.thread(path, product_ids)})
 
-# review scripts (KARMART copies of the VIPOK overlay)
-os.makedirs(os.path.join(OUT, "review"), exist_ok=True)
-src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "review")
-for f in ("gate.js", "overlay.js"):
-    open(os.path.join(OUT, "review", f), "w").write(open(os.path.join(src, f)).read())
+review.copy_assets(OUT)
 
 open(os.path.join(OUT, "CNAME"), "w").write("karmart.pasadenaworks.com\n")
 open(os.path.join(OUT, ".nojekyll"), "w").write("")

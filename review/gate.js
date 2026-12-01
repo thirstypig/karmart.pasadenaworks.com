@@ -1,4 +1,4 @@
-// Passphrase gate for the public preview. Injected by scripts/build_preview.py.
+// Optional passphrase gate for the KARMART staging copy. Injected by build.py when KM_PASSPHRASE is set.
 //
 // NOT SECURITY. The expected hash ships in this page, and the page source is
 // public anyway (this staging repo). It keeps casual visitors and

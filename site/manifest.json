@@ -2,366 +2,366 @@
  {
   "path": "/",
   "file": "index.html",
-  "thread": "km-home"
+  "thread": "home:en:home"
  },
  {
   "path": "/collections",
   "file": "collections/index.html",
-  "thread": "km-c-collections"
+  "thread": "c-list:en:home"
  },
  {
   "path": "/pages/contact",
   "file": "pages/contact.html",
-  "thread": "km-contact"
+  "thread": "contact:en:home"
  },
  {
   "path": "/policies/privacy-policy",
   "file": "policies/privacy-policy.html",
-  "thread": "km-privacy-policy"
+  "thread": "privacy-policy:en:home"
  },
  {
   "path": "/products/baby-bright-almond-avocado-shower-scrub-350ml-salt-body-scrub-wash",
   "file": "products/baby-bright-almond-avocado-shower-scrub-350ml-salt-body-scrub-wash.html",
-  "thread": "km-p-5612123363"
+  "thread": "p-5612123363:en:home"
  },
  {
   "path": "/products/baby-bright-yuzu-lemon-sun-lotion-spf30-pa-160ml-lightweight-body-sunscreen",
   "file": "products/baby-bright-yuzu-lemon-sun-lotion-spf30-pa-160ml-lightweight-body-sunscreen.html",
-  "thread": "km-p-5612385507"
+  "thread": "p-5612385507:en:home"
  },
  {
   "path": "/products/browit-glam-gala-10-color-eyeshadow-palette-matte-shimmer-glitter",
   "file": "products/browit-glam-gala-10-color-eyeshadow-palette-matte-shimmer-glitter.html",
-  "thread": "km-p-5609632995"
+  "thread": "p-5609632995:en:home"
  },
  {
   "path": "/products/baby-bright-mousse-brow-powder-pencil-twist-up-powder-brow-with-spoolie",
   "file": "products/baby-bright-mousse-brow-powder-pencil-twist-up-powder-brow-with-spoolie.html",
-  "thread": "km-p-5610550499"
+  "thread": "p-5610550499:en:home"
  },
  {
   "path": "/products/baby-bright-body-cleanser-450ml-scented-shower-gel",
   "file": "products/baby-bright-body-cleanser-450ml-scented-shower-gel.html",
-  "thread": "km-p-5610878179"
+  "thread": "p-5610878179:en:home"
  },
  {
   "path": "/products/baby-bright-grape-raspberry-body-lotion-450ml-lightweight-body-moisturizer",
   "file": "products/baby-bright-grape-raspberry-body-lotion-450ml-lightweight-body-moisturizer.html",
-  "thread": "km-p-5611140323"
+  "thread": "p-5611140323:en:home"
  },
  {
   "path": "/products/baby-bright-anti-acne-dragon-blood-cleansing-foam-120g-oil-control-face-wash",
   "file": "products/baby-bright-anti-acne-dragon-blood-cleansing-foam-120g-oil-control-face-wash.html",
-  "thread": "km-p-5612877027"
+  "thread": "p-5612877027:en:home"
  },
  {
   "path": "/products/cathy-doll-x-maeng-ink-lip-gloss-high-shine-pigmented-gloss",
   "file": "products/cathy-doll-x-maeng-ink-lip-gloss-high-shine-pigmented-gloss.html",
-  "thread": "km-p-5680280803"
+  "thread": "p-5680280803:en:home"
  },
  {
   "path": "/products/baby-bright-roll-on-serum-50ml-underarm-deodorant-serum",
   "file": "products/baby-bright-roll-on-serum-50ml-underarm-deodorant-serum.html",
-  "thread": "km-p-5613368547"
+  "thread": "p-5613368547:en:home"
  },
  {
   "path": "/products/cathy-doll-moonlit-gloss-shimmer-lip-gloss",
   "file": "products/cathy-doll-moonlit-gloss-shimmer-lip-gloss.html",
-  "thread": "km-p-5614023907"
+  "thread": "p-5614023907:en:home"
  },
  {
   "path": "/products/cathy-doll-cc-body-sun-primer-spf50-pa-140ml-tone-up-body-sunscreen",
   "file": "products/cathy-doll-cc-body-sun-primer-spf50-pa-140ml-tone-up-body-sunscreen.html",
-  "thread": "km-p-5614482659"
+  "thread": "p-5614482659:en:home"
  },
  {
   "path": "/products/cathy-doll-eye-baby-eye-shimmer-eye-stick-aegyo-sal-liner",
   "file": "products/cathy-doll-eye-baby-eye-shimmer-eye-stick-aegyo-sal-liner.html",
-  "thread": "km-p-5615006947"
+  "thread": "p-5615006947:en:home"
  },
  {
   "path": "/products/cathy-doll-cheers-around-trio-eye-palette-matte-shimmer-glitter",
   "file": "products/cathy-doll-cheers-around-trio-eye-palette-matte-shimmer-glitter.html",
-  "thread": "km-p-5615498467"
+  "thread": "p-5615498467:en:home"
  },
  {
   "path": "/products/cathy-doll-born-to-blink-lip-click-glimmering-tinted-lip-balm",
   "file": "products/cathy-doll-born-to-blink-lip-click-glimmering-tinted-lip-balm.html",
-  "thread": "km-p-5615924451"
+  "thread": "p-5615924451:en:home"
  },
  {
   "path": "/products/cathy-doll-x-maeng-fix-fill-setting-spray-50ml-long-wear-makeup-setting-mist",
   "file": "products/cathy-doll-x-maeng-fix-fill-setting-spray-50ml-long-wear-makeup-setting-mist.html",
-  "thread": "km-p-5678904547"
+  "thread": "p-5678904547:en:home"
  },
  {
   "path": "/products/cathy-doll-x-maeng-curvy-metal-mascara-curl-volume-12h-wear",
   "file": "products/cathy-doll-x-maeng-curvy-metal-mascara-curl-volume-12h-wear.html",
-  "thread": "km-p-5680084195"
+  "thread": "p-5680084195:en:home"
  },
  {
   "path": "/products/cathy-doll-x-maeng-smooth-blur-lip-liner-creamy-blurring-lip-pencil",
   "file": "products/cathy-doll-x-maeng-smooth-blur-lip-liner-creamy-blurring-lip-pencil.html",
-  "thread": "km-p-5680215267"
+  "thread": "p-5680215267:en:home"
  },
  {
   "path": "/products/cathy-doll-x-maeng-whip-matte-lip-mousse-soft-matte-lip-color",
   "file": "products/cathy-doll-x-maeng-whip-matte-lip-mousse-soft-matte-lip-color.html",
-  "thread": "km-p-5680379107"
+  "thread": "p-5680379107:en:home"
  },
  {
   "path": "/products/cathy-doll-acne-oil-control-v-line-hydrogel-mask",
   "file": "products/cathy-doll-acne-oil-control-v-line-hydrogel-mask.html",
-  "thread": "km-p-0215630051"
+  "thread": "p-0215630051:en:home"
  },
  {
   "path": "/products/cathy-doll-not-too-much-matte-lip",
   "file": "products/cathy-doll-not-too-much-matte-lip.html",
-  "thread": "km-p-0206258403"
+  "thread": "p-0206258403:en:home"
  },
  {
   "path": "/products/cathy-doll-sunday-lip-oil-spf50-pa",
   "file": "products/cathy-doll-sunday-lip-oil-spf50-pa.html",
-  "thread": "km-p-0198066403"
+  "thread": "p-0198066403:en:home"
  },
  {
   "path": "/products/cathy-doll-vit-c-plumping-lip-oil",
   "file": "products/cathy-doll-vit-c-plumping-lip-oil.html",
-  "thread": "km-p-0171786467"
+  "thread": "p-0171786467:en:home"
  },
  {
   "path": "/products/cathy-doll-filler-lip-booster",
   "file": "products/cathy-doll-filler-lip-booster.html",
-  "thread": "km-p-0159957219"
+  "thread": "p-0159957219:en:home"
  },
  {
   "path": "/products/cathy-doll-big-bear-jelly-balm",
   "file": "products/cathy-doll-big-bear-jelly-balm.html",
-  "thread": "km-p-0146850019"
+  "thread": "p-0146850019:en:home"
  },
  {
   "path": "/products/cathy-doll-shiny-bear-lip-moist",
   "file": "products/cathy-doll-shiny-bear-lip-moist.html",
-  "thread": "km-p-0131317987"
+  "thread": "p-0131317987:en:home"
  },
  {
   "path": "/products/cathy-doll-sundrop-melablush-spf-50-pa-liquid-sunscreen-blush",
   "file": "products/cathy-doll-sundrop-melablush-spf-50-pa-liquid-sunscreen-blush.html",
-  "thread": "km-p-8333599971"
+  "thread": "p-8333599971:en:home"
  },
  {
   "path": "/products/cathy-doll-x-alie-blackcobra-arch-lash-curler-mascara-black-8g-2-in-1-lash-curler-mascara-curled-all-day-water-resistant-no-smudge",
   "file": "products/cathy-doll-x-alie-blackcobra-arch-lash-curler-mascara-black-8g-2-in-1-lash-curler-mascara-curled-all-day-water-resistant-no-smudge.html",
-  "thread": "km-p-8290968803"
+  "thread": "p-8290968803:en:home"
  },
  {
   "path": "/products/cathy-doll-maximal-eyeliner-0-7ml-long-lasting-waterproof-ultra-fine-tip",
   "file": "products/cathy-doll-maximal-eyeliner-0-7ml-long-lasting-waterproof-ultra-fine-tip.html",
-  "thread": "km-p-7279944931"
+  "thread": "p-7279944931:en:home"
  },
  {
   "path": "/products/cathy-doll-cc-cream-spf-50-pa-speed-white-50ml-brightening-tone-up-oil-free-sun-protection",
   "file": "products/cathy-doll-cc-cream-spf-50-pa-speed-white-50ml-brightening-tone-up-oil-free-sun-protection.html",
-  "thread": "km-p-7237772515"
+  "thread": "p-7237772515:en:home"
  },
  {
   "path": "/products/cathy-doll-invisiblur-sun-matte-spf-50-pa-vegan-matte-sunscreen-oil-control-pore-blurring-no-white-cast",
   "file": "products/cathy-doll-invisiblur-sun-matte-spf-50-pa-vegan-matte-sunscreen-oil-control-pore-blurring-no-white-cast.html",
-  "thread": "km-p-7187211491"
+  "thread": "p-7187211491:en:home"
  },
  {
   "path": "/products/cathy-doll-hydrofill-sun-serum-spf50-pa",
   "file": "products/cathy-doll-hydrofill-sun-serum-spf50-pa.html",
-  "thread": "km-p-7139697891"
+  "thread": "p-7139697891:en:home"
  },
  {
   "path": "/products/cathy-doll-ultra-light-sun-fluid-spf50-pa",
   "file": "products/cathy-doll-ultra-light-sun-fluid-spf50-pa.html",
-  "thread": "km-p-7090054371"
+  "thread": "p-7090054371:en:home"
  },
  {
   "path": "/products/cathy-doll-ultra-light-sun-mist-spf50-pa-40ml",
   "file": "products/cathy-doll-ultra-light-sun-mist-spf50-pa-40ml.html",
-  "thread": "km-p-7031694563"
+  "thread": "p-7031694563:en:home"
  },
  {
   "path": "/products/cathy-doll-cc-glow-sun-primer-spf-50-pa-2-niacinamide-vitamin-c-brightening-tone-up-pore-blurring-hydrating-sunscreen-primer",
   "file": "products/cathy-doll-cc-glow-sun-primer-spf-50-pa-2-niacinamide-vitamin-c-brightening-tone-up-pore-blurring-hydrating-sunscreen-primer.html",
-  "thread": "km-p-6766798051"
+  "thread": "p-6766798051:en:home"
  },
  {
   "path": "/products/baby-bright-rejulight-skin-boosting-serum-0-7-pdrn-7ml-glass-skin-hydration-with-niacinamide-centella-ceramide-brightening-plumping-anti-wrinkle-serum",
   "file": "products/baby-bright-rejulight-skin-boosting-serum-0-7-pdrn-7ml-glass-skin-hydration-with-niacinamide-centella-ceramide-brightening-plumping-anti-wrinkle-serum.html",
-  "thread": "km-p-6699263203"
+  "thread": "p-6699263203:en:home"
  },
  {
   "path": "/products/baby-bright-rejulight-ampoule-eye-mask-1-pair-2pcs-salmon-dna-pdrn-niacinamide-grape-seed-snail-mucin-hydrating-anti-wrinkle-plumping-eye-care",
   "file": "products/baby-bright-rejulight-ampoule-eye-mask-1-pair-2pcs-salmon-dna-pdrn-niacinamide-grape-seed-snail-mucin-hydrating-anti-wrinkle-plumping-eye-care.html",
-  "thread": "km-p-6668395747"
+  "thread": "p-6668395747:en:home"
  },
  {
   "path": "/products/baby-bright-fill-lagen-hydrogel-mask-vita-drip-20g-x-6-niacinamide-vitamin-a-b5-c-e-hydrogel-sheet-mask",
   "file": "products/baby-bright-fill-lagen-hydrogel-mask-vita-drip-20g-x-6-niacinamide-vitamin-a-b5-c-e-hydrogel-sheet-mask.html",
-  "thread": "km-p-6629958883"
+  "thread": "p-6629958883:en:home"
  },
  {
   "path": "/products/baby-bright-fill-lagen-hydrogel-mask-rejulight",
   "file": "products/baby-bright-fill-lagen-hydrogel-mask-rejulight.html",
-  "thread": "km-p-6594700515"
+  "thread": "p-6594700515:en:home"
  },
  {
   "path": "/products/baby-bright-fill-lagen-hydrogel-mask-sculptight-20g-x-6-firming-tightening-anti-wrinkle-hydrogel-sheet-mask",
   "file": "products/baby-bright-fill-lagen-hydrogel-mask-sculptight-20g-x-6-firming-tightening-anti-wrinkle-hydrogel-sheet-mask.html",
-  "thread": "km-p-6579102947"
+  "thread": "p-6579102947:en:home"
  },
  {
   "path": "/products/baby-bright-rejulight-eye-roller-serum-7ml-brightening-under-eye-serum-with-salmon-dna-pdrn-peptide-complex-cooling-metal-roller",
   "file": "products/baby-bright-rejulight-eye-roller-serum-7ml-brightening-under-eye-serum-with-salmon-dna-pdrn-peptide-complex-cooling-metal-roller.html",
-  "thread": "km-p-6186509539"
+  "thread": "p-6186509539:en:home"
  },
  {
   "path": "/products/baby-bright-dark-spot-roller-serum-lemon-vit-c-15ml-exfoliating-brightening-dark-spot-correction",
   "file": "products/baby-bright-dark-spot-roller-serum-lemon-vit-c-15ml-exfoliating-brightening-dark-spot-correction.html",
-  "thread": "km-p-6171927779"
+  "thread": "p-6171927779:en:home"
  },
  {
   "path": "/products/baby-bright-eye-roller-serum-with-aloe-vera-collagen-15ml-cooling-metal-roller-de-puffing-firming-hydrating-under-eye-serum",
   "file": "products/baby-bright-eye-roller-serum-with-aloe-vera-collagen-15ml-cooling-metal-roller-de-puffing-firming-hydrating-under-eye-serum.html",
-  "thread": "km-p-6091515107"
+  "thread": "p-6091515107:en:home"
  },
  {
   "path": "/products/baby-bright-eyeshadow-palette-6-colors-matte-shimmer-glitter-finishes-high-pigment-long-wear",
   "file": "products/baby-bright-eyeshadow-palette-6-colors-matte-shimmer-glitter-finishes-high-pigment-long-wear.html",
-  "thread": "km-p-6066250979"
+  "thread": "p-6066250979:en:home"
  },
  {
   "path": "/products/baby-bright-exowhite-cushion-blend-multi-use-cushion-tint-with-milk-exosome-niacinamide-hyaluronic-acid-4ml",
   "file": "products/baby-bright-exowhite-cushion-blend-multi-use-cushion-tint-with-milk-exosome-niacinamide-hyaluronic-acid-4ml.html",
-  "thread": "km-p-6056715491"
+  "thread": "p-6056715491:en:home"
  },
  {
   "path": "/products/baby-bright-plump-rejulight-jelly-tint-glossy-plumping-hydrating-multi-use",
   "file": "products/baby-bright-plump-rejulight-jelly-tint-glossy-plumping-hydrating-multi-use.html",
-  "thread": "km-p-5988656355"
+  "thread": "p-5988656355:en:home"
  },
  {
   "path": "/products/baby-bright-rejulight-jelly-tint-3g-plumping-glossy-tint-with-salmon-dna-hydration-collagen-boost",
   "file": "products/baby-bright-rejulight-jelly-tint-3g-plumping-glossy-tint-with-salmon-dna-hydration-collagen-boost.html",
-  "thread": "km-p-5979350243"
+  "thread": "p-5979350243:en:home"
  },
  {
   "path": "/products/baby-bright-rejulight-bright-glow-primer-foundation-spf-50-pa-30g-4-in-1-blurring-hydrating-uv-protection",
   "file": "products/baby-bright-rejulight-bright-glow-primer-foundation-spf-50-pa-30g-4-in-1-blurring-hydrating-uv-protection.html",
-  "thread": "km-p-5937538275"
+  "thread": "p-5937538275:en:home"
  },
  {
   "path": "/products/baby-bright-rejulight-bright-glow-powder-pact-spf-50-pa-2-in-1-foundation-highlighter-matte-glow",
   "file": "products/baby-bright-rejulight-bright-glow-powder-pact-spf-50-pa-2-in-1-foundation-highlighter-matte-glow.html",
-  "thread": "km-p-5897102563"
+  "thread": "p-5897102563:en:home"
  },
  {
   "path": "/products/baby-bright-rejulight-sun-glow-spf-50-pa-lightweight-serum-sunscreen-with-pdrn-vitamin-c-niacinamide",
   "file": "products/baby-bright-rejulight-sun-glow-spf-50-pa-lightweight-serum-sunscreen-with-pdrn-vitamin-c-niacinamide.html",
-  "thread": "km-p-5866530019"
+  "thread": "p-5866530019:en:home"
  },
  {
   "path": "/products/baby-bright-melabright-matte-sun-stick-spf-50-pa-33g-oil-free-matte-finish-pore-blurring-long-lasting",
   "file": "products/baby-bright-melabright-matte-sun-stick-spf-50-pa-33g-oil-free-matte-finish-pore-blurring-long-lasting.html",
-  "thread": "km-p-5833139427"
+  "thread": "p-5833139427:en:home"
  },
  {
   "path": "/products/browit-ultra-fine-duo-eyebrow-pencil-mascara-dark-brown-2-in-1-precision-nourishment",
   "file": "products/browit-ultra-fine-duo-eyebrow-pencil-mascara-dark-brown-2-in-1-precision-nourishment.html",
-  "thread": "km-p-5762655459"
+  "thread": "p-5762655459:en:home"
  },
  {
   "path": "/products/browit-pro-slim-brow-pencil-wood-brown-ultra-soft-long-wear",
   "file": "products/browit-pro-slim-brow-pencil-wood-brown-ultra-soft-long-wear.html",
-  "thread": "km-p-5735261411"
+  "thread": "p-5735261411:en:home"
  },
  {
   "path": "/products/browit-duo-brow-eyeliner-just-coffee-dual-ended-24h-waterproof",
   "file": "products/browit-duo-brow-eyeliner-just-coffee-dual-ended-24h-waterproof.html",
-  "thread": "km-p-5680866531"
+  "thread": "p-5680866531:en:home"
  },
  {
   "path": "/products/browit-professional-duo-mascara-sexy-black-24h-waterproof-lengthening-curling",
   "file": "products/browit-professional-duo-mascara-sexy-black-24h-waterproof-lengthening-curling.html",
-  "thread": "km-p-5662287075"
+  "thread": "p-5662287075:en:home"
  },
  {
   "path": "/collections/all",
   "file": "collections/all.html",
-  "thread": "km-c-all"
+  "thread": "c-all:en:home"
  },
  {
   "path": "/collections/all?page=2",
   "file": "collections/all-page-2.html",
-  "thread": "km-c-all-p2"
+  "thread": "c-all-p2:en:home"
  },
  {
   "path": "/collections/all?page=3",
   "file": "collections/all-page-3.html",
-  "thread": "km-c-all-p3"
+  "thread": "c-all-p3:en:home"
  },
  {
   "path": "/collections/babybright",
   "file": "collections/babybright.html",
-  "thread": "km-c-babybright"
+  "thread": "c-babybright:en:home"
  },
  {
   "path": "/collections/babybright?page=2",
   "file": "collections/babybright-page-2.html",
-  "thread": "km-c-babybright-p2"
+  "thread": "c-babybright-p2:en:home"
  },
  {
   "path": "/collections/body-care",
   "file": "collections/body-care.html",
-  "thread": "km-c-body-care"
+  "thread": "c-body-care:en:home"
  },
  {
   "path": "/collections/browit",
   "file": "collections/browit.html",
-  "thread": "km-c-browit"
+  "thread": "c-browit:en:home"
  },
  {
   "path": "/collections/cathydoll",
   "file": "collections/cathydoll.html",
-  "thread": "km-c-cathydoll"
+  "thread": "c-cathydoll:en:home"
  },
  {
   "path": "/collections/cathydoll?page=2",
   "file": "collections/cathydoll-page-2.html",
-  "thread": "km-c-cathydoll-p2"
+  "thread": "c-cathydoll-p2:en:home"
  },
  {
   "path": "/collections/eye-makeup",
   "file": "collections/eye-makeup.html",
-  "thread": "km-c-eye-makeup"
+  "thread": "c-eye-makeup:en:home"
  },
  {
   "path": "/collections/face-makeup",
   "file": "collections/face-makeup.html",
-  "thread": "km-c-face-makeup"
+  "thread": "c-face-makeup:en:home"
  },
  {
   "path": "/collections/lip",
   "file": "collections/lip.html",
-  "thread": "km-c-lip"
+  "thread": "c-lip:en:home"
  },
  {
   "path": "/collections/lip-spf",
   "file": "collections/lip-spf.html",
-  "thread": "km-c-lip-spf"
+  "thread": "c-lip-spf:en:home"
  },
  {
   "path": "/collections/skincare",
   "file": "collections/skincare.html",
-  "thread": "km-c-skincare"
+  "thread": "c-skincare:en:home"
  },
  {
   "path": "/collections/sunscreen",
   "file": "collections/sunscreen.html",
-  "thread": "km-c-sunscreen"
+  "thread": "c-sunscreen:en:home"
  }
 ]

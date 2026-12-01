@@ -1,6 +1,6 @@
-// Review overlay for the public preview: a feedback sidebar and click-to-place
-// pins, stored by the vipok-review Worker (worker/). Injected by
-// scripts/build_preview.py into index.html only. Remove before launch.
+// Review overlay for the KARMART staging copy: a feedback sidebar and click-to-place
+// pins, stored by the karmart-review Worker (review/worker/). Injected into
+// every staging page by build.py via review.head_tags().
 //
 // Comments are untrusted input: they are rendered with textContent only.
 (function () {
@@ -125,7 +125,7 @@ html.vr-placing #vr-panel,html.vr-placing #vr-panel *,html.vr-placing #vr-hint,h
     form.style.cssText = "display:grid;gap:6px";
     const panel = el("aside", { id: "vr-panel", hidden: true }, [
       el("div", { className: "vr-head" }, [el("p", { className: "vr-title" }, ["Feedback ", routeLabel]), closeBtn]),
-      el("p", { className: "vr-note", textContent: "Everyone with the preview passphrase can read these comments." }),
+      el("p", { className: "vr-note", textContent: "Anyone with the staging link can read these comments." }),
       form, status, list,
     ]);
     panel.setAttribute("aria-label", "Review feedback");
