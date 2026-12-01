@@ -83,7 +83,9 @@
 .vr-help ol{margin:8px 0 0;padding-left:20px;display:grid;gap:4px}
 .vr-foot{margin:auto 0 0;padding-top:8px;border-top:1px solid var(--vr-line);font-size:13px}
 .vr-foot a{color:var(--vr-muted)}
-#vr-pins{position:absolute;left:0;top:0;width:100%;z-index:2147482999;pointer-events:none}
+/* display:block!important: the store theme hides div:empty on phones, which would
+   collapse this layer (0 px tall) whenever a page has no pins yet. */
+#vr-pins{position:absolute;left:0;top:0;width:100%;z-index:2147482999;pointer-events:none;display:block!important}
 .vr-pin{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;width:28px;height:28px;border-radius:50%;
   display:grid;place-items:center;padding:0;cursor:pointer;font:700 13px/1 var(--body,system-ui,sans-serif);
   background:var(--vr-brand);color:var(--vr-on-brand);border:2px solid var(--vr-bg);box-shadow:0 0 0 1px var(--vr-brand),0 2px 6px rgba(0,0,0,.3)}
@@ -97,7 +99,11 @@
 #vr-hint .vr-btn{padding:4px 10px}
 html.vr-placing,html.vr-placing *{cursor:crosshair!important}
 html.vr-placing #vr-panel,html.vr-placing #vr-panel *,html.vr-placing #vr-hint,html.vr-placing #vr-hint *{cursor:auto!important}
-@media (max-width:640px){#vr-panel{width:100vw;border-left:0}}
+/* Phones: full-width panel; smaller tab so it covers less of the page; 16px fields
+   so iOS Safari doesn't zoom the page when one is focused. */
+@media (max-width:640px){#vr-panel{width:100vw;border-left:0}
+  #vr-tab{padding:16px 9px;font-size:15px;border-radius:10px 0 0 10px}
+  #vr-panel input,#vr-panel textarea,.vr-pop input,.vr-pop textarea{font-size:16px}}
 [hidden]{display:none!important}`;
 
   const el = (tag, props = {}, kids = []) => {
@@ -369,8 +375,11 @@ html.vr-placing #vr-panel,html.vr-placing #vr-panel *,html.vr-placing #vr-hint,h
       stopPlacing();
       openComposer(x, y);
     }
+    const panelCoversPage = () => matchMedia("(max-width:640px)").matches;
     function startPlacing() {
       closePop();
+      // On a phone the panel fills the screen: get it out of the way so the page can be tapped.
+      if (panelCoversPage()) setOpen(false, false);
       placing = true;
       document.documentElement.classList.add("vr-placing");
       hint.hidden = false;

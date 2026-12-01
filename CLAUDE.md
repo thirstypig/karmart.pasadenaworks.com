@@ -10,6 +10,16 @@ themes, theme drafts, or unpublished products. A copy or theme change appears on
 after it is **published in Shopify** and the site is rebuilt. The Shopify MCP is not used by the
 build (it only works inside a Claude session); the public storefront is the source of truth.
 
+## Previewing an unpublished theme (optional)
+
+Set `THEME_ID` in `build.py` (or env `STAGING_THEME_ID`) to a theme's ID to copy that
+**unpublished** theme instead of the live one; the banner then names it. Empty (default) = live.
+IDs: Shopify admin → Online Store → Themes (the number in a theme's Preview URL), or the Shopify MCP
+`themes` query. Works anonymously: one `?preview_theme_id=` request sets a preview cookie, then every
+page is fetched with it; the build checks each page's theme ID and stops rather than ship the wrong
+theme. Only theme files and theme-editor text differ: products, prices and descriptions are shared
+by all themes, so they are always the live ones. Commit the `THEME_ID` change so CI and local agree.
+
 ## Rebuild
 
 ```sh
@@ -54,7 +64,7 @@ import review submodules or mention the Worker URL, the browser scripts, or pane
 move the logic into `review/`; don't widen the allowlist casually.
 
 Deleting the feature = delete `review/`, the `import review` line, and the two calls.
-The banner hint ("Use the yellow Feedback tab…") is added by `overlay.js`, so it goes too.
+The banner hint ("Comment with the Feedback tab.") is added by `overlay.js`, so it goes too.
 
 ```
 review/

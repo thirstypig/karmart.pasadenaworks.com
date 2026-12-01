@@ -8,6 +8,11 @@
 
 Usage: python3 build.py            (writes ./site)
        python3 build.py --refresh  (re-download everything, ignore cache)
+
+Theme: THEME_ID below (or env STAGING_THEME_ID) = copy that UNPUBLISHED Shopify theme
+instead of the live one, so the team reviews changes before customers see them.
+Empty = the live theme. Store content (products, prices, descriptions) is shared by all
+themes, so it is always the live content either way.
 """
 import hashlib, html, json, os, re, sys, subprocess, time
 
@@ -17,15 +22,34 @@ LIVE = "https://karmart.shop"
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
 CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".cache")
 REFRESH = "--refresh" in sys.argv
+# Shopify theme to copy. "" = live theme. IDs: Shopify admin > Online Store > Themes
+# (the number in a theme's Customize/Preview URL).
+THEME_ID = os.environ.get("STAGING_THEME_ID", "").strip()
+JAR = os.path.join(CACHE, f"preview-{THEME_ID}.cookies")
+THEME_RE = re.compile(r'Shopify\.theme = \{"name":"((?:[^"\\]|\\.)*)","id":(\d+)')
+
+def prime_preview():
+    """A theme preview is a session cookie: request ?preview_theme_id once (Shopify answers
+    302 or even 500 here; only the cookie matters), then send the cookie with every fetch."""
+    os.makedirs(CACHE, exist_ok=True)
+    if os.path.exists(JAR):
+        os.remove(JAR)
+    subprocess.run(["curl", "-s", "-o", "/dev/null", "-c", JAR, "-b", JAR,
+                    f"{LIVE}/?preview_theme_id={THEME_ID}"], capture_output=True)
 
 def get(path):
     os.makedirs(CACHE, exist_ok=True)
-    key = os.path.join(CACHE, hashlib.md5(path.encode()).hexdigest())
+    key = os.path.join(CACHE, hashlib.md5((THEME_ID + path).encode()).hexdigest())
     if os.path.exists(key) and not REFRESH:
         return open(key, encoding="utf-8").read()
+    html_page = not path.endswith(".json") and ".json?" not in path
+    preview = bool(THEME_ID) and html_page
+    if preview and not os.path.exists(JAR):
+        prime_preview()
+    cookies = ["-b", JAR, "-c", JAR] if preview else []
     # Shopify throttles bursts (and CI runners share IPs): retry with backoff before giving up.
     for wait in (2, 5, 15, 30, None):
-        r = subprocess.run(["curl", "-sL", "--fail", "-w", "\n%{http_code}", LIVE + path], capture_output=True)
+        r = subprocess.run(["curl", "-sL", "--fail", *cookies, "-w", "\n%{http_code}", LIVE + path], capture_output=True)
         body, _, code = r.stdout.decode("utf-8", "replace").rpartition("\n")
         if r.returncode == 0:
             break
@@ -34,6 +58,15 @@ def get(path):
         print(f"  retry {path}: HTTP {code or '?'}, waiting {wait}s", file=sys.stderr)
         time.sleep(wait)
     txt = body
+    if preview:
+        # Never ship the live theme by mistake: if the preview session lapsed, re-prime once.
+        m = THEME_RE.search(txt)
+        if not m or m.group(2) != THEME_ID:
+            if not getattr(get, "reprimed", False):
+                get.reprimed = True
+                prime_preview()
+                return get(path)
+            raise RuntimeError(f"{path}: got theme {m.group(2) if m else '?'}, wanted preview theme {THEME_ID}")
     open(key, "w", encoding="utf-8").write(txt)
     time.sleep(0.4)  # be polite to the live store
     return txt
@@ -91,9 +124,13 @@ def rewrite_links(doc):
     doc = doc.replace('"//karmart.shop/cdn/', '"https://karmart.shop/cdn/')
     return doc
 
+_home = THEME_RE.search(get("/"))
+THEME_NAME = json.loads(f'"{_home.group(1)}"') if _home else "live"
+# Kept short: on a phone every extra word is another line pushing the store down.
+SHOWING = f" Unpublished theme \u201c{html.escape(THEME_NAME)}\u201d (not live)." if THEME_ID else ""
 BANNER = ('<div id="km-staging-bar" role="note" style="position:relative;z-index:50;background:#ffd84d;color:#1d1600;'
           'font:600 13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 12px">'
-          'STAGING COPY of karmart.shop for copy review. Cart and checkout are disabled here.</div>')
+          f'STAGING COPY for review. Cart is disabled.{SHOWING}</div>')
 
 DISABLE_JS = """<script>
 /* Staging: no cart, no checkout, no account. */
@@ -111,12 +148,16 @@ STRIP_VOLATILE = [
     re.compile(r'<meta name="request-id"[^>]*>'),
     # Shopify analytics beacon; served to some requests and not others.
     re.compile(r'<script data-source-attribution="shopify\.event_observer\.bootstrap">.*?</script>', re.S),
+    # Theme-editor live reload, present only on preview pages; useless (and noisy) on a static copy.
+    re.compile(r'<script id="hot-reload-client"[^>]*>\s*</script>'),
 ]
 
 def transform(doc, path):
-    for rx in STRIP_VOLATILE:  # also eat the line each one sat on, so presence/absence leaves no trace
-        doc = re.sub(r"\n[ \t]*(?:" + rx.pattern + r")[ \t]*(?=\n)", "", doc, flags=rx.flags)
-        doc = rx.sub("", doc)
+    # Drop volatile tags, and any line left holding nothing but them (Shopify sometimes puts
+    # two on one line), so their presence/absence leaves no trace in the output.
+    for rx in STRIP_VOLATILE:
+        doc = rx.sub("\x00", doc)
+    doc = re.sub(r"\n[ \t]*\x00[\x00 \t]*(?=\n)", "", doc).replace("\x00", "")
     doc = STRIP_SCRIPT.sub("", doc)
     doc = STRIP_SRC.sub("", doc)
     doc = STRIP_LINK.sub("", doc)

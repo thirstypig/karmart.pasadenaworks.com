@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # Push = deploy site/ exactly as committed. Schedule / manual run = rebuild from live first.
       - name: Rebuild from live karmart.shop
         if: github.event_name != 'push'
@@ -32,8 +32,8 @@ jobs:
           if git diff --cached --quiet; then echo "Live store unchanged; nothing to commit."; exit 0; fi
           git commit -m "Re-sync staging with live karmart.shop ($(date -u +%F))"
           git push
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with: { path: site }
       - id: d
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

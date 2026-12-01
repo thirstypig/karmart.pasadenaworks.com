@@ -30,7 +30,7 @@ GATE_HASH = "9a50adf86988f139c0dd383e4fd0e155b5ede3235c382336f126a6f71f84db5d"
 ASSETS = ("gate.js", "overlay.js")
 HERE = os.path.dirname(os.path.abspath(__file__))
 # Hint appended to the host's staging banner by overlay.js (absent banner = no hint).
-NOTE = {"target": "#km-staging-bar", "text": "Use the yellow Feedback tab to comment."}
+NOTE = {"target": "#km-staging-bar", "text": "Comment with the Feedback tab."}
 
 
 def page_key(path, product_ids=None):
