@@ -40,8 +40,10 @@ class Keys(unittest.TestCase):
         man_path = os.path.join(ROOT, "site", "manifest.json")
         if not os.path.exists(idx_path):
             self.skipTest("site/ not built")
-        index = json.load(open(idx_path))
-        pages = json.load(open(man_path))
+        with open(idx_path) as f:
+            index = json.load(f)
+        with open(man_path) as f:
+            pages = json.load(f)
         self.assertEqual(len(index), len(pages), "every page needs its own thread (duplicate keys?)")
         self.assertEqual([k for k in index if not valid(k)], [])
         urls = {v["url"] for v in index.values()}

@@ -22,7 +22,8 @@ def public_api():
 
 def host_files(exts):
     for d, dirs, files in os.walk(ROOT):
-        dirs[:] = [x for x in dirs if x not in SKIP_DIRS]
+        # Skip build output, the feature itself, and dot-dirs (tool scratch like .playwright-mcp/).
+        dirs[:] = [x for x in dirs if x not in SKIP_DIRS and not x.startswith(".")]
         for f in files:
             if f.endswith(exts):
                 yield os.path.join(d, f)
