@@ -1,0 +1,4 @@
+.cache/
+*.png
+shot.py
+src/
