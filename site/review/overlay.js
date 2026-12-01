@@ -48,8 +48,8 @@
 /* Sticky-note yellow in both themes: a color the site never uses, so the tab
    reads as a review tool and stays visible on the blue hero. Ink on it is ~13:1. */
 #vr-tab{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:2147483000;writing-mode:vertical-rl;
-  padding:16px 10px;border:1px solid #c9a400;border-right:0;border-radius:10px 0 0 10px;cursor:pointer;
-  background:#ffd84d;color:#1d1600;font-weight:700;font-size:15px;letter-spacing:.02em;
+  padding:26px 15px;border:1px solid #c9a400;border-right:0;border-radius:12px 0 0 12px;cursor:pointer;
+  background:#ffd84d;color:#1d1600;font-weight:700;font-size:19px;letter-spacing:.03em;
   box-shadow:0 2px 4px rgba(0,0,0,.25),0 8px 20px rgba(0,0,0,.3)}
 #vr-tab:hover{background:#ffe27a}
 #vr-panel{position:fixed;top:0;right:0;bottom:0;z-index:2147483001;width:min(360px,100vw);display:flex;flex-direction:column;
