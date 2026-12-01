@@ -20,6 +20,28 @@ page is fetched with it; the build checks each page's theme ID and stops rather 
 theme. Only theme files and theme-editor text differ: products, prices and descriptions are shared
 by all themes, so they are always the live ones. Commit the `THEME_ID` change so CI and local agree.
 
+## Current status
+
+Live and in use-ready (2026-12-01): passphrase gate, Feedback panel with instructions, pins,
+reviewer names, addressed workflow, `/review/` list, daily re-sync, phone layout fixed.
+Theme: **live** (owner's choice 2026-12-01; switch `THEME_ID` when a draft needs review).
+Waiting on the owner: a real-iPhone check (pin + mark addressed); team invite not sent yet.
+Offered, not chosen yet: new-comment email alerts, admin delete button on `/review/`.
+
+## Traps (learned the hard way)
+
+- **The theme hides `div:empty` on phones.** Any empty overlay container collapses to 0 px and
+  breaks position math (pins). Overlay containers need `display:block!important`.
+- **Shopify varies per fetch:** per-request ids, the analytics beacon, which tags share a line, and
+  how many stripped tags appear. Strip them in `STRIP_VOLATILE` and collapse blank runs in `<head>`,
+  or the daily job commits all 73 pages. Check: two `--refresh` builds must be identical, and a CI
+  "Run workflow" must log "Live store unchanged".
+- **`?preview_theme_id=` answers 302/500**; only the cookie it sets matters. The theme marker
+  (`Shopify.theme = {...}`) is stripped from output, so verify on the raw fetch, as `get()` does.
+- **Never re-run an old failed deploy**: it republishes that commit's `site/` over newer work.
+- **Shell chains:** `cmd | tail` hides a failing test's exit code. Use `set -o pipefail` before
+  any test-then-push chain.
+
 ## Rebuild
 
 ```sh
@@ -111,3 +133,10 @@ node --test review/tests/*.mjs review/worker/test/*.js
   ```
   To remove a single comment, `get` the array, edit it, and `put` it back. Reads may serve the old
   value for up to ~60 s after a change (KV edge caching).
+
+## Status file
+
+STATUS.md is read by Jimmy's claude.ai assistant as the source of truth. Whenever a change affects
+scope, stack, hosting, URLs, shipped features, open bugs, or next phases, update the relevant
+STATUS.md section and the Last updated date in the SAME commit as the change. Never leave STATUS.md
+stale after a push.
