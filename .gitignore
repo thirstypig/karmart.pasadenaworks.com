@@ -6,3 +6,4 @@ shot.py
 node_modules/
 __pycache__/
 .DS_Store
+.playwright-mcp/
