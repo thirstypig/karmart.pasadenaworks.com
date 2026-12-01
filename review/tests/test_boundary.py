@@ -12,7 +12,8 @@ PUBLIC = None
 
 
 def public_api():
-    tree = ast.parse(open(os.path.join(ROOT, "review", "__init__.py")).read())
+    with open(os.path.join(ROOT, "review", "__init__.py")) as f:
+        tree = ast.parse(f.read())
     for node in tree.body:
         if isinstance(node, ast.Assign) and any(getattr(t, "id", "") == "__all__" for t in node.targets):
             return set(ast.literal_eval(node.value))
@@ -32,7 +33,8 @@ class Boundary(unittest.TestCase):
         api = public_api()
         for path in host_files((".py",)):
             rel = os.path.relpath(path, ROOT)
-            tree = ast.parse(open(path).read())
+            with open(path) as f:
+                tree = ast.parse(f.read())
             for node in ast.walk(tree):
                 if isinstance(node, ast.Import):
                     for a in node.names:
@@ -49,7 +51,9 @@ class Boundary(unittest.TestCase):
         banned = re.compile(r"workers\.dev|overlay\.js|gate\.js|KARMART_REVIEW|Feedback|vr-tab|KM_PASSPHRASE", re.I)
         for path in host_files((".py", ".js", ".yml", ".yaml")):
             rel = os.path.relpath(path, ROOT)
-            for n, line in enumerate(open(path, encoding="utf-8"), 1):
+            with open(path, encoding="utf-8") as f:
+                lines = f.read().splitlines()
+            for n, line in enumerate(lines, 1):
                 self.assertIsNone(banned.search(line), f"{rel}:{n}: {line.strip()}")
 
 
